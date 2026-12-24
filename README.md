@@ -78,7 +78,7 @@ See [the full catalog](docs/catalog.md) for exact icon identifiers and aliases.
 
 ## Compatibility
 
-The original theme and tray icons were tested on Fedora Workstation with GNOME and Wayland. Other distributions, desktop environments and packaging variants have not been comprehensively tested. The theme has fallback support through Adwaita and hicolor; unsupported apps keep their original icons.
+The original theme and trash icons were tested on Fedora Workstation with GNOME and Wayland. Other distributions, desktop environments and packaging variants have not been comprehensively tested. The theme has fallback support through Adwaita and hicolor; unsupported apps keep their original icons.
 
 ## Contributing
 

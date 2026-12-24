@@ -1,0 +1,27 @@
+name: Build and verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+      - name: Build icons
+        run: python3 tools/build.py
+      - name: Verify
+        run: python3 tools/check.py
+      - name: Package
+        run: |
+          mkdir -p dist
+          tar -czf dist/pure-color-satin.tar.gz theme artwork tools install.py README.md README.ru.md LICENSE ARTWORK.md VERSION
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pure-color-satin
+          path: dist/pure-color-satin.tar.gz

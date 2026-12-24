@@ -1,0 +1,9 @@
+# Artwork and trademarks
+
+Pure Color Satin is an independent, unofficial icon theme. The artwork was AI-assisted and designed as a coherent interpretation of recognizable application identities; it is not supplied or endorsed by application publishers.
+
+Third-party application names, brand assets and trademarks remain the property of their respective owners. Their inclusion identifies the corresponding applications and is not a claim of ownership or affiliation.
+
+The MIT License in this repository applies to the installer, build scripts and supporting code only. No separate general artwork license has been selected at this stage. The MIT License does not purport to grant rights to third-party trademarks or imagery.
+
+Source artwork is included so the icon theme can be built and reviewed. For requests regarding artwork redistribution, or to report a concern about an icon, please open an issue.

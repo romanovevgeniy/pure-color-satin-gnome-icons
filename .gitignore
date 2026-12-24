@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.tar.gz
+*.zip
+.DS_Store
+dist/
+.venv/
+# Generated installable theme; packaged by CI and release builds.
+theme/
+build.log

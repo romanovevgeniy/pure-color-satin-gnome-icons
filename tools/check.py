@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Verify all icon names, PNG dimensions, context directories and aliases."""
+import struct
+from pathlib import Path
+from build import THEME,SIZES,manifest
+
+def verify(theme=THEME):
+    rows=manifest()
+    index=(theme/"index.theme").read_text()
+    count=0
+    for size in SIZES:
+        for sheet,name,x,y,w,h,aliases,context in rows:
+            directory=f"{size}x{size}/{context}"
+            assert f"[{directory}]" in index, directory
+            p=theme/directory/(name+".png")
+            with p.open("rb") as f: header=f.read(24)
+            if len(header)!=24 or header[:8]!=b"\x89PNG\r\n\x1a\n" or struct.unpack(">II",header[16:24])!=(size,size):
+                raise ValueError(f"Invalid or incorrectly sized PNG: {p}")
+            for alias in aliases:
+                a=p.with_name(alias+".png")
+                if not a.is_file() or a.resolve()!=p.resolve():
+                    raise ValueError(f"Missing or broken icon alias: {a}")
+            count+=1
+    print(f"Verified {len(rows)} designs × {len(SIZES)} sizes = {count} PNGs, plus all aliases.")
+    return count
+
+if __name__=="__main__": verify()

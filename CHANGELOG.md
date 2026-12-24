@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 — dock refresh fix
+
+- Wait two seconds after switching temporarily to Adwaita during an update, allowing GNOME Shell and dock extensions to refresh before reactivating Satin.
+
 ## 0.1.1 — source integrity fix
 
 - Repaired four truncated source artwork files in the initial upload.

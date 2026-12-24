@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 ROOT=Path(__file__).resolve().parent
 DATA=Path(os.environ.get("XDG_DATA_HOME",Path.home()/".local/share"))
@@ -101,7 +102,10 @@ def install(activate,fix):
     cache=shutil.which("gtk-update-icon-cache")
     if cache: subprocess.run([cache,"-f",str(THEME)],check=False)
     if activate and shutil.which("gsettings"):
-        if settings_get()==THEME_NAME: settings_set("Adwaita")
+        if settings_get()==THEME_NAME:
+            settings_set("Adwaita")
+            # Let GNOME Shell and dock extensions process the theme change.
+            time.sleep(2)
         settings_set(THEME_NAME)
     print("Pure Color Satin installed at",THEME)
 

@@ -14,11 +14,14 @@ The theme is installed for your user only; no root access is required.
 
 ### Install from the source repository
 
-Install Git, Python 3 and ImageMagick (only used to render the source artwork). For Fedora:
+Install Git, Python 3 and ImageMagick (only used to render the source artwork):
 
-```bash
-sudo dnf install git python3 ImageMagick
-```
+| Distribution | Build dependencies |
+| --- | --- |
+| Ubuntu, Debian, Linux Mint, Pop!_OS | `sudo apt install git python3 imagemagick` |
+| Fedora, Nobara and DNF-based systems | `sudo dnf install git python3 ImageMagick` |
+| Arch, Manjaro, EndeavourOS | `sudo pacman -S git python imagemagick` |
+| openSUSE Tumbleweed / Leap | `sudo zypper install git python3 ImageMagick` |
 
 ```bash
 git clone https://github.com/romanovevgeniy/pure-color-satin-gnome-icons.git
@@ -26,7 +29,7 @@ cd pure-color-satin-gnome-icons
 python3 install.py
 ```
 
-The first installation builds the PNGs from the included artwork. If you use a prebuilt package, ImageMagick is not needed. On GNOME, the installer selects the theme automatically.
+The first installation builds the PNGs from the included artwork. If you use a prebuilt package, ImageMagick is not needed. On GNOME, the installer selects the theme automatically. On other FreeDesktop-compatible desktops, choose Pure Color Satin Crisp in their appearance settings.
 
 Optional: add local launcher overrides for Zed and AmneziaVPN if their native launchers use hardcoded icon paths. The option uses PyGObject and retains the previous local configuration.
 
@@ -35,6 +38,27 @@ python3 install.py --fix-launchers
 ```
 
 To install without changing the active theme, use `--no-activate`.
+
+### Install a prebuilt package
+
+Download the package from [GitHub Releases](https://github.com/romanovevgeniy/pure-color-satin-gnome-icons/releases) when available, or the `linux-packages` artifact of a successful [GitHub Actions build](https://github.com/romanovevgeniy/pure-color-satin-gnome-icons/actions).
+
+| Distribution | Package / command |
+| --- | --- |
+| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_0.2.0_all.deb` |
+| Fedora / DNF-based | `sudo dnf install ./pure-color-satin-gnome-icons-0.2.0-1.noarch.rpm` |
+| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-0.2.0-1.noarch.rpm` |
+| Arch, Manjaro, other Linux distributions | Extract the portable `.tar.gz` and run `python3 install.py` inside the folder. |
+
+Use the actual downloaded version in the filename. The packages are architecture-independent and need no ImageMagick at installation time. DEB/RPM install under `/usr/share/icons` without changing personal settings; activate the theme using GNOME Tweaks or:
+
+```bash
+gsettings set org.gnome.desktop.interface icon-theme PureColor-Satin-Crisp
+```
+
+If you already installed the same theme into your home folder, that local copy takes precedence over the system package. Remove it using its original installer before switching to the DEB/RPM method.
+
+Remove a system package with `sudo apt remove pure-color-satin-gnome-icons`, `sudo dnf remove pure-color-satin-gnome-icons`, or `sudo zypper remove pure-color-satin-gnome-icons` respectively. Switch to the default icon theme before removal.
 
 ### Update
 
@@ -78,13 +102,13 @@ See [the full catalog](docs/catalog.md) for exact icon identifiers and aliases.
 
 ## Compatibility
 
-The original theme and trash icons were tested on Fedora Workstation with GNOME and Wayland. Other distributions, desktop environments and packaging variants have not been comprehensively tested. The theme has fallback support through Adwaita and hicolor; unsupported apps keep their original icons.
+The original theme and trash icons were tested on Fedora Workstation with GNOME and Wayland. CI builds and validates the assets in Ubuntu, Debian, Fedora, Arch and openSUSE containers. Container checks cover rendering and package consistency, not graphical desktop behavior. GNOME remains the primary target; other desktops are not comprehensively tested. The theme has fallback support through Adwaita and hicolor; unsupported apps keep their original icons.
 
 ## Contributing
 
 Requests, bug reports and contributions are welcome. Please include the app name and its desktop entry's `Icon=` value when requesting an icon.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the artwork pipeline and style guide, and [CHANGELOG.md](CHANGELOG.md) for releases.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the artwork pipeline and style guide, [Linux packaging](docs/packaging.md) for distribution builds, and [CHANGELOG.md](CHANGELOG.md) for release history.
 
 ## License and artwork
 

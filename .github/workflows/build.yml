@@ -2,26 +2,80 @@ name: Build and verify
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  build:
+  distro-build:
+    name: Build (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Ubuntu 24.04
+            image: ubuntu:24.04
+            deps: apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y git python3 imagemagick ca-certificates
+          - name: Debian 13
+            image: debian:13
+            deps: apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y git python3 imagemagick ca-certificates
+          - name: Fedora
+            image: fedora:latest
+            deps: dnf -y install git python3 ImageMagick ca-certificates
+          - name: Arch
+            image: archlinux:base
+            deps: pacman -Syu --noconfirm git python imagemagick ca-certificates
+          - name: openSUSE Tumbleweed
+            image: opensuse/tumbleweed:latest
+            deps: zypper --non-interactive refresh && zypper --non-interactive install git python3 ImageMagick ca-certificates
+    container:
+      image: ${{ matrix.image }}
+    steps:
+      - name: Install build dependencies
+        run: ${{ matrix.deps }}
+      - uses: actions/checkout@v4
+      - name: Check original artwork
+        run: python3 tools/build.py --verify-sources
+      - name: Build icons
+        run: python3 tools/build.py
+      - name: Verify all sizes and aliases
+        run: python3 tools/check.py
+  package:
+    name: Package Linux builds
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install build dependencies
-        run: sudo apt-get update && sudo apt-get install -y imagemagick
-      - name: Build icons
-        run: python3 tools/build.py
-      - name: Verify
-        run: python3 tools/check.py
-      - name: Package
+      - name: Install packaging dependencies
+        run: sudo apt-get update && sudo apt-get install -y imagemagick rpm
+      - name: Build and verify
+        run: python3 tools/build.py && python3 tools/check.py
+      - name: Create portable, DEB and RPM packages
+        run: python3 tools/package.py --format all
+      - name: Inspect native packages
         run: |
-          mkdir -p dist
-          tar -czf dist/pure-color-satin.tar.gz theme artwork tools install.py README.md README.ru.md LICENSE ARTWORK.md VERSION
+          dpkg-deb -I dist/*.deb
+          rpm -qp --info dist/*.rpm
+          sha256sum dist/* > dist/SHA256SUMS
       - uses: actions/upload-artifact@v4
         with:
-          name: pure-color-satin
-          path: dist/pure-color-satin.tar.gz
+          name: linux-packages
+          path: dist/
+  release:
+    name: Publish tagged release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [distro-build, package]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-packages
+          path: dist
+      - name: Publish package assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes

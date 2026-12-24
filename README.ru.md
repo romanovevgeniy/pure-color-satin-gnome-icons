@@ -12,14 +12,20 @@
 
 Установка выполняется в домашний каталог пользователя, без root. Для сборки из исходников нужны Git, Python 3 и ImageMagick:
 
+| Дистрибутив | Установка зависимостей |
+| --- | --- |
+| Ubuntu, Debian, Linux Mint, Pop!_OS | `sudo apt install git python3 imagemagick` |
+| Fedora, Nobara и другие на DNF | `sudo dnf install git python3 ImageMagick` |
+| Arch, Manjaro, EndeavourOS | `sudo pacman -S git python imagemagick` |
+| openSUSE Tumbleweed / Leap | `sudo zypper install git python3 ImageMagick` |
+
 ```bash
-sudo dnf install git python3 ImageMagick
 git clone https://github.com/romanovevgeniy/pure-color-satin-gnome-icons.git
 cd pure-color-satin-gnome-icons
 python3 install.py
 ```
 
-ImageMagick нужен только для сборки. Для готового пакета достаточно Python 3. Тема автоматически активируется в GNOME. Для установки без активации используй `--no-activate`.
+ImageMagick нужен только для сборки. Для готового пакета достаточно Python 3. Тема автоматически активируется в GNOME. В других окружениях выбери её в настройках внешнего вида. Для установки без активации используй `--no-activate`.
 
 Опционально, для приложений с абсолютным путём к иконке:
 
@@ -28,6 +34,25 @@ python3 install.py --fix-launchers
 ```
 
 Команда создаёт локальные переопределения Zed и AmneziaVPN при необходимости, сохраняя исходную конфигурацию. Для этой опции нужен PyGObject.
+
+## Готовые пакеты
+
+Скачай пакет из [GitHub Releases](https://github.com/romanovevgeniy/pure-color-satin-gnome-icons/releases), когда релиз опубликован, либо артефакт `linux-packages` успешной [сборки GitHub Actions](https://github.com/romanovevgeniy/pure-color-satin-gnome-icons/actions).
+
+| Дистрибутив | Команда |
+| --- | --- |
+| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_0.2.0_all.deb` |
+| Fedora и производные | `sudo dnf install ./pure-color-satin-gnome-icons-0.2.0-1.noarch.rpm` |
+| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-0.2.0-1.noarch.rpm` |
+| Arch, Manjaro, остальные Linux | Распаковать универсальный архив `.tar.gz` и выполнить `python3 install.py` внутри папки. |
+
+Используй фактическую версию имени скачанного файла. DEB/RPM устанавливают тему в `/usr/share/icons` для всех пользователей и не меняют личные настройки. ImageMagick не нужен. В GNOME выбери Pure Color Satin Crisp через GNOME Tweaks или командой:
+
+```bash
+gsettings set org.gnome.desktop.interface icon-theme PureColor-Satin-Crisp
+```
+
+Если ранее была установлена локальная тема, она имеет приоритет перед системным пакетом. При переходе на DEB/RPM удали локальную версию её установщиком. Системный пакет удаляется командами `sudo apt remove pure-color-satin-gnome-icons`, `sudo dnf remove pure-color-satin-gnome-icons` или `sudo zypper remove pure-color-satin-gnome-icons`. Перед удалением переключись на стандартную тему.
 
 ## Обновление
 
@@ -59,7 +84,7 @@ python3 install.py --uninstall
 
 ## Совместимость
 
-Исходная версия проверена на Fedora Workstation с GNOME и Wayland. Расширенный набор других приложений и дистрибутивов требует проверки. При отсутствии специальной иконки GNOME использует стандартную.
+Исходная версия проверена на Fedora Workstation с GNOME и Wayland. CI собирает и проверяет изображения в контейнерах Ubuntu, Debian, Fedora, Arch и openSUSE. Контейнерная проверка не подтверждает поведение графического рабочего стола. GNOME остаётся основным окружением; другие окружения требуют дополнительного тестирования. При отсутствии специальной иконки GNOME использует стандартную.
 
 ## Развитие проекта
 

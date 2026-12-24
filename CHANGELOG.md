@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — Linux distribution support
+
+- Documented distribution-specific dependencies and GNOME activation on Ubuntu, Debian, Fedora, Arch, openSUSE and derivatives.
+- Added distribution build checks and portable tar, Debian and RPM package generation.
+- Detect GNOME before automatically activating the theme; other desktops can select it manually.
+- Added system-wide package installation without changing user settings.
+
 ## 0.1.2 — dock refresh fix
 
 - Wait two seconds after switching temporarily to Adwaita during an update, allowing GNOME Shell and dock extensions to refresh before reactivating Satin.

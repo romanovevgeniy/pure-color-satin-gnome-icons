@@ -26,6 +26,24 @@ def settings_get():
 def settings_set(name):
     subprocess.run(["gsettings","set",*KEY,name],check=True)
 
+def is_gnome_session():
+    desktop = ":".join((os.environ.get("XDG_CURRENT_DESKTOP", ""),
+                        os.environ.get("XDG_SESSION_DESKTOP", "")))
+    return "gnome" in desktop.lower()
+
+def activate_theme():
+    if not is_gnome_session() or not shutil.which("gsettings"):
+        print("Select Pure Color Satin Crisp in your desktop's appearance settings.")
+        return
+    try:
+        if settings_get()==THEME_NAME:
+            settings_set("Adwaita")
+            time.sleep(2)
+        settings_set(THEME_NAME)
+        print("Theme activated.")
+    except (OSError, subprocess.CalledProcessError):
+        print("Theme installed, but automatic activation failed. Select it in GNOME Tweaks.")
+
 def state_read():
     p=STATE/"launchers.json"
     return json.loads(p.read_text()) if p.exists() else {}
@@ -101,16 +119,16 @@ def install(activate,fix):
     if fix: fix_launchers()
     cache=shutil.which("gtk-update-icon-cache")
     if cache: subprocess.run([cache,"-f",str(THEME)],check=False)
-    if activate and shutil.which("gsettings"):
-        if settings_get()==THEME_NAME:
-            settings_set("Adwaita")
-            # Let GNOME Shell and dock extensions process the theme change.
-            time.sleep(2)
-        settings_set(THEME_NAME)
+    if activate:
+        activate_theme()
     print("Pure Color Satin installed at",THEME)
 
 def uninstall():
-    if shutil.which("gsettings") and settings_get()==THEME_NAME: settings_set("Adwaita")
+    if is_gnome_session() and shutil.which("gsettings"):
+        try:
+            if settings_get()==THEME_NAME: settings_set("Adwaita")
+        except (OSError, subprocess.CalledProcessError):
+            print("Could not reset the active theme; choose a different theme manually.")
     state=state_read()
     for desktop_id,record in list(state.items()):
         target=DATA/"applications"/desktop_id

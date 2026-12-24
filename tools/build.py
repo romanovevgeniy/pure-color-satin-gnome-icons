@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build a complete size-specific icon theme from the artwork manifest."""
 import argparse
+import hashlib
 import re
 import shutil
 import subprocess
@@ -31,6 +32,20 @@ def manifest():
         rows.append((sheet,name,x,y,w,h,alias,context))
     return rows
 
+def verify_sources(rows=None):
+    rows=manifest() if rows is None else rows
+    expected={}
+    for line in (ART/"checksums.sha256").read_text().splitlines():
+        digest,path=line.split(maxsplit=1)
+        expected[path]=digest
+    for sheet in sorted({row[0] for row in rows}):
+        rel="artwork/sheets/"+sheet
+        actual=hashlib.sha256((ROOT/rel).read_bytes()).hexdigest()
+        if expected.get(rel)!=actual:
+            raise SystemExit(f"Source artwork checksum mismatch: {rel}\n"
+                             "Run git pull --ff-only and ensure the source file matches artwork/checksums.sha256.")
+    print(f"Verified {len({row[0] for row in rows})} source artwork sheets.")
+
 def run(magick,*args):
     subprocess.run([magick,*map(str,args)],check=True)
 
@@ -38,6 +53,7 @@ def render(dest):
     cmd=shutil.which("magick") or shutil.which("convert")
     if not cmd: raise SystemExit("Install ImageMagick to build the theme (the prebuilt theme needs no ImageMagick).")
     rows=manifest()
+    verify_sources(rows)
     dirs=[f"{s}x{s}/{c}" for s in SIZES for c in ("apps","places")]
     dest.mkdir(parents=True,exist_ok=True)
     idx="[Icon Theme]\nName=Pure Color Satin Crisp\nComment=Matte dimensional app icons for GNOME\nInherits=Adwaita,hicolor\nDirectories="+",".join(dirs)+"\n"
@@ -88,4 +104,7 @@ def build(dest):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,default=THEME)
-    build(parser.parse_args().output)
+    parser.add_argument("--verify-sources",action="store_true")
+    args=parser.parse_args()
+    if args.verify_sources: verify_sources()
+    else: build(args.output)

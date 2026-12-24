@@ -24,7 +24,7 @@ The icon tile uses a near-square silhouette with a 19–20% corner radius, 6% to
 
 1. Add a high-quality source sheet to `artwork/sheets/`. Use lossless WebP or PNG.
 2. Append a row to `artwork/manifest.tsv` in the format `sheet|primary-icon-name|x,y,width,height|alias1,alias2`.
-3. Run `python3 tools/build.py` and inspect at both 48 and 96 px.
+3. Update the integrity manifest with `sha256sum artwork/sheets/* > artwork/checksums.sha256`. Run `python3 tools/build.py` and inspect at both 48 and 96 px.
 4. Run `python3 tools/check.py`; it verifies every output size and alias.
 5. Run `python3 install.py` to test in GNOME. Submit the source sheet and manifest changes, not the generated theme directory.
 

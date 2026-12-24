@@ -2,10 +2,11 @@
 """Verify all icon names, PNG dimensions, context directories and aliases."""
 import struct
 from pathlib import Path
-from build import THEME,SIZES,manifest
+from build import THEME,SIZES,manifest,verify_sources
 
 def verify(theme=THEME):
     rows=manifest()
+    verify_sources(rows)
     index=(theme/"index.theme").read_text()
     count=0
     for size in SIZES:

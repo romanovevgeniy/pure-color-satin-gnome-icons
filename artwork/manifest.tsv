@@ -38,8 +38,8 @@
 03-gnome.webp|org.gnome.Software|409,734,297,302|gnome-software
 03-gnome.webp|org.gnome.clocks|742,734,299,302|gnome-clocks
 03-gnome.webp|org.gnome.font-viewer|1077,734,298,302|gnome-font-viewer
-04-trash.webp|user-trash|172,121,644,650|
-04-trash.webp|user-trash-full|956,121,644,650|
+04-trash.webp|user-trash|0,0,580,584|
+04-trash.webp|user-trash-full|580,0,580,584|
 05-popular.webp|google-chrome|52,48,272,279|google-chrome-stable,com.google.Chrome
 05-popular.webp|chromium|346,48,271,279|chromium-browser,org.chromium.Chromium
 05-popular.webp|brave-browser|637,48,274,279|brave,com.brave.Browser

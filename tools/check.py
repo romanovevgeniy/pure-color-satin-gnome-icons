@@ -6,6 +6,12 @@ from build import THEME,SIZES,manifest,verify_sources
 
 def verify(theme=THEME):
     rows=manifest()
+    # These launchers share the Satin terminal design across GNOME distributions.
+    # Guard against accidentally dropping the aliases during artwork updates.
+    terminal=next((row for row in rows if row[1]=="org.gnome.Ptyxis"), None)
+    required={"ptyxis","org.gnome.Console","kgx","org.gnome.Terminal","gnome-terminal","utilities-terminal"}
+    if terminal is None or not required.issubset(terminal[6]):
+        raise ValueError("Missing required GNOME terminal aliases")
     verify_sources(rows)
     index=(theme/"index.theme").read_text()
     count=0

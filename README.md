@@ -6,7 +6,7 @@ A GNOME icon theme with dimensional, matte-satin artwork, rich colors and consis
 
 ![Pure Color Satin — icon collection](docs/preview.webp)
 
-**56 application designs · 2 trash states · 10 native sizes · GNOME**
+**63 application designs · 2 trash states · 10 native sizes · GNOME**
 
 ## Quick start
 
@@ -125,8 +125,8 @@ You can also choose the theme in GNOME Tweaks. Session-specific icon caches may 
 | Development | Zed, VS Code, VSCodium, Bruno, DBeaver, btop |
 | Communication | Telegram, Thunderbird, Discord, Slack, LocalSend |
 | Productivity | Obsidian, ONLYOFFICE, LibreOffice Writer, Calc and Impress, Bitwarden, KeePassXC |
-| Media & graphics | Spotify, VLC, Steam, GIMP, Inkscape |
-| Utilities | AmneziaVPN, Boxes, Disks, Logs, Resources, Trash |
+| Media & graphics | Spotify, VLC, Steam, GIMP, Inkscape, Blender, Darktable, HandBrake, OBS Studio |
+| Utilities | AmneziaVPN, Boxes, Disks, Logs, Resources, Mission Center, Warehouse, Podman Desktop, Trash |
 
 See [the full catalog](docs/catalog.md) for exact icon identifiers and aliases.
 

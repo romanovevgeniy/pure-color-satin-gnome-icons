@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added Satin designs for Blender, Darktable, Mission Center, Warehouse, HandBrake, OBS Studio and Podman Desktop, with native and Flatpak icon aliases.
+- Retained the established GIMP and Inkscape designs and the GNOME terminal aliases.
+
 ## 0.2.0 — Linux distribution support
 
 - Documented distribution-specific dependencies and GNOME activation on Ubuntu, Debian, Fedora, Arch, openSUSE and derivatives.

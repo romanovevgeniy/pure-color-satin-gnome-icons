@@ -1,6 +1,6 @@
 # Full icon catalog
 
-56 applications and two trash states. Aliases are best effort; report additional package identifiers in Issues.
+63 applications and two trash states. Aliases are best effort; report additional package identifiers in Issues.
 
 | Primary identifier | Additional aliases |
 | --- | --- |
@@ -15,7 +15,7 @@
 | `org.onlyoffice.desktopeditors` | `onlyoffice-desktopeditors` |
 | `pure-color-amnezia` | `AmneziaVPN`, `amnezia-vpn` |
 | `org.gnome.Nautilus` | `nautilus` |
-| `org.gnome.Ptyxis` | `ptyxis` |
+| `org.gnome.Ptyxis` | `ptyxis`, `org.gnome.Console`, `kgx`, `org.gnome.Terminal`, `gnome-terminal`, `utilities-terminal` |
 | `org.gnome.Boxes` | `gnome-boxes` |
 | `btop` | — |
 | `org.mozilla.thunderbird` | `thunderbird` |
@@ -62,3 +62,10 @@
 | `libreoffice-calc` | `org.libreoffice.LibreOffice.calc` |
 | `libreoffice-impress` | `org.libreoffice.LibreOffice.impress` |
 | `keepassxc` | `org.keepassxc.KeePassXC` |
+| `blender` | `org.blender.Blender` |
+| `darktable` | `org.darktable.Darktable` |
+| `io.missioncenter.MissionCenter` | `mission-center` |
+| `io.github.flattool.Warehouse` | `warehouse` |
+| `fr.handbrake.ghb` | `handbrake`, `HandBrake`, `ghb` |
+| `com.obsproject.Studio` | `obs`, `obs-studio` |
+| `io.podman_desktop.PodmanDesktop` | `podman-desktop` |

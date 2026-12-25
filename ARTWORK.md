@@ -7,3 +7,5 @@ Third-party application names, brand assets and trademarks remain the property o
 The MIT License in this repository applies to the installer, build scripts and supporting code only. No separate general artwork license has been selected at this stage. The MIT License does not purport to grant rights to third-party trademarks or imagery.
 
 Source artwork is included so the icon theme can be built and reviewed. For requests regarding artwork redistribution, or to report a concern about an icon, please open an issue.
+
+`artwork/sheets/07-creative-tools.webp` was generated with AI using the project's own `05-popular.webp` sheet as a style reference. The manifest uses seven new designs; the existing GIMP and Inkscape artwork remains in use.

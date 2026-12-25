@@ -56,3 +56,10 @@
 05-popular.webp|libreoffice-calc|346,943,271,276|org.libreoffice.LibreOffice.calc
 05-popular.webp|libreoffice-impress|637,943,274,276|org.libreoffice.LibreOffice.impress
 05-popular.webp|keepassxc|932,943,270,276|org.keepassxc.KeePassXC
+07-creative-tools.webp|blender|19,20,396,395|org.blender.Blender
+07-creative-tools.webp|darktable|430,20,395,395|org.darktable.Darktable
+07-creative-tools.webp|io.missioncenter.MissionCenter|840,20,396,395|mission-center
+07-creative-tools.webp|io.github.flattool.Warehouse|19,431,396,393|warehouse
+07-creative-tools.webp|fr.handbrake.ghb|430,431,395,393|handbrake,HandBrake,ghb
+07-creative-tools.webp|com.obsproject.Studio|840,431,396,393|obs,obs-studio
+07-creative-tools.webp|io.podman_desktop.PodmanDesktop|19,838,396,397|podman-desktop

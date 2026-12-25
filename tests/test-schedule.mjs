@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {fixedLight, solarLight, solarAltitude, desiredScheme} from '../extension/pure-color-satin-dynamic@romanovevgeniy.github.com/schedule.js';
+
+const local = (h, m = 0) => new Date(2026, 11, 25, h, m);
+assert.equal(fixedLight(local(6, 59), 420, 1200), false);
+assert.equal(fixedLight(local(7), 420, 1200), true);
+assert.equal(fixedLight(local(19, 59), 420, 1200), true);
+assert.equal(fixedLight(local(20), 420, 1200), false);
+assert.equal(fixedLight(local(23), 1200, 420), true);
+assert.equal(fixedLight(local(0), 1200, 420), true);
+assert.equal(fixedLight(local(12), 1200, 420), false);
+assert.equal(fixedLight(local(12), 420, 420), true);
+assert.equal(solarLight(new Date('2026-03-20T12:00Z'), 0, 0), true);
+assert.equal(solarLight(new Date('2026-03-20T00:00Z'), 0, 0), false);
+assert.equal(solarLight(new Date('2026-06-21T00:00Z'), 80, 0), true);
+assert.equal(solarLight(new Date('2026-12-21T12:00Z'), 80, 0), false);
+assert.equal(solarLight(new Date('2026-03-20T00:00Z'), 0, 180), true);
+assert.ok(solarAltitude(new Date('2026-03-20T12:00Z'), 0, 0) > 85);
+assert.equal(desiredScheme(local(12), {mode:'solar', locationSet:false, lightMinute:420, darkMinute:1200}), 'default');
+assert.equal(desiredScheme(local(23), {mode:'solar', locationSet:false, lightMinute:420, darkMinute:1200}), 'prefer-dark');
+console.log('16 schedule assertions passed.');

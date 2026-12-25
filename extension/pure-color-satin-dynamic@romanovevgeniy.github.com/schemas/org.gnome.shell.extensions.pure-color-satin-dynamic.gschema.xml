@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.pure-color-satin-dynamic" path="/org/gnome/shell/extensions/pure-color-satin-dynamic/">
+    <key name="calendar-enabled" type="b"><default>true</default></key>
+    <key name="appearance-enabled" type="b"><default>true</default></key>
+    <key name="schedule-mode" type="s">
+      <choices><choice value="fixed"/><choice value="solar"/></choices>
+      <default>'fixed'</default>
+    </key>
+    <key name="light-minute" type="i"><range min="0" max="1439"/><default>420</default></key>
+    <key name="dark-minute" type="i"><range min="0" max="1439"/><default>1200</default></key>
+    <key name="latitude" type="d"><range min="-90" max="90"/><default>0.0</default></key>
+    <key name="longitude" type="d"><range min="-180" max="180"/><default>0.0</default></key>
+    <key name="solar-location-set" type="b"><default>false</default></key>
+  </schema>
+</schemalist>

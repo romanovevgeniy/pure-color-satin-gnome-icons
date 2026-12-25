@@ -68,6 +68,36 @@ python3 tools/build.py
 python3 install.py
 ```
 
+### Optional: live calendar and automatic appearance (experimental)
+
+The companion GNOME extension **Pure Color Satin Dynamic** is installed separately.
+It renders 31 day icons from a dedicated satin calendar background and updates
+the GNOME Calendar icon in Shell without replacing the application's files.
+The calendar feature only applies while Pure Color Satin is selected.
+
+```bash
+python3 install-dynamic.py
+gnome-extensions prefs pure-color-satin-dynamic@romanovevgeniy.github.com
+```
+
+Requires GNOME Shell, Python 3, ImageMagick, fontconfig, a bold sans-serif
+font, and `glib-compile-schemas` (usually included with GLib). If GNOME does
+not recognize a newly installed extension, log out and back in, then enable it
+in Extensions. GNOME 46–51 are the intended targets; live Shell and Dash to Dock
+compatibility needs user testing. Disable other dynamic-icon extensions first.
+
+Live calendar and automatic appearance can be toggled independently. Both are
+enabled initially; the default schedule is light at 07:00 and dark at 20:00
+(local time). Choose sunrise/sunset in preferences and enter and confirm your
+city coordinates. Solar calculation is approximate, offline, and supports polar
+day/night; until coordinates are confirmed, fixed times are used. The system
+color scheme changes, not individual application or custom GTK themes. Manual
+appearance changes persist until the next scheduled transition or schedule edit.
+
+Remove the optional extension using `python3 install-dynamic.py --uninstall`.
+The selected appearance is retained. Schedule logic can be tested with Node.js:
+`node tests/test-schedule.mjs`.
+
 ### Switch and uninstall
 
 ```bash

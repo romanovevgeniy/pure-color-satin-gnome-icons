@@ -1,0 +1,9 @@
+{
+  "uuid": "pure-color-satin-dynamic@romanovevgeniy.github.com",
+  "name": "Pure Color Satin Dynamic",
+  "description": "Live calendar date and optional automatic light/dark appearance for GNOME.",
+  "shell-version": ["46", "47", "48", "49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.pure-color-satin-dynamic",
+  "url": "https://github.com/romanovevgeniy/pure-color-satin-gnome-icons",
+  "version": 1
+}

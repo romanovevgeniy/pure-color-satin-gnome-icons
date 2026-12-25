@@ -1,5 +1,5 @@
 01-core.webp|firefox|73,72,301,301|org.mozilla.firefox
-01-core.webp|pure-color-zed|409,72,297,301|dev.zed.Zed,zed
+06-refined.webp|pure-color-zed|690,0,690,690|dev.zed.Zed,zed
 01-core.webp|md.obsidian.Obsidian|742,72,298,301|obsidian
 01-core.webp|org.telegram.desktop|1077,72,298,301|telegram,telegram-desktop
 01-core.webp|com.bitwarden.desktop|73,407,301,297|bitwarden
@@ -7,7 +7,7 @@
 01-core.webp|io.dbeaver.DBeaverCommunity|742,407,300,297|dbeaver
 01-core.webp|com.usebruno.Bruno|1077,407,298,297|bruno
 01-core.webp|org.onlyoffice.desktopeditors|73,734,300,300|onlyoffice-desktopeditors
-01-core.webp|pure-color-amnezia|408,734,298,300|AmneziaVPN,amnezia-vpn
+06-refined.webp|pure-color-amnezia|0,0,690,690|AmneziaVPN,amnezia-vpn
 01-core.webp|org.gnome.Nautilus|742,734,298,300|nautilus
 01-core.webp|org.gnome.Ptyxis|1077,734,298,300|ptyxis
 02-gnome.webp|org.gnome.Boxes|64,63,260,264|gnome-boxes

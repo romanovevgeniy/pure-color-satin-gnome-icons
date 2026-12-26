@@ -6,7 +6,9 @@ A GNOME icon theme with dimensional, matte-satin artwork, rich colors and consis
 
 ![Pure Color Satin — icon collection](docs/preview.webp)
 
-**63 application designs · 2 trash states · 10 native sizes · GNOME**
+**175 application designs · 2 trash states · 10 native sizes · GNOME**
+
+Includes ChatGPT, Claude, Gemini, Ollama, JetBrains IDEs, Linux terminals, creative tools and games. [Browse all identifiers](docs/catalog.md).
 
 ## Quick start
 

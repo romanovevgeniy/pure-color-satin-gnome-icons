@@ -64,17 +64,26 @@ def render(dest):
     (dest/".pure-color-satin-crisp").touch()
     with tempfile.TemporaryDirectory() as temp:
         mask=Path(temp)/"mask.png"
+        # Decode a sheet once per design, not once per output size.
+        for sheet,name,x,y,w,h,_,_ in rows:
+            run(cmd, ART/"sheets"/sheet, "-crop", f"{w}x{h}+{x}+{y}",
+                "+repage", Path(temp)/(name+".miff"))
         for size in SIZES:
             inner=(size*480+256)//512
             radius=(inner*95+240)//480
             edge=inner-1
             run(cmd,"-size",f"{inner}x{inner}","xc:none","-fill","white","-draw",f"roundrectangle 0,0 {edge},{edge} {radius},{radius}",mask)
-            sharp="0x0.45+0.36+0.023" if size<=24 else ("0x0.65+0.48+0.023" if size<=96 else "0x0.8+0.40+0.023")
+            # Small symbols lose local contrast when averaged over just a few
+            # pixels. Lift their midtones and tighten edges after resampling.
+            contrast = "2.0x47%" if size <= 32 else ("1.55x48%" if size <= 96 else "1.1x49%")
+            sharp = "0x0.50+0.62+0.012" if size <= 32 else (
+                "0x0.65+0.52+0.020" if size <= 96 else "0x0.75+0.30+0.028")
             for sheet,name,x,y,w,h,aliases,context in rows:
                 d=dest/f"{size}x{size}"/context
                 d.mkdir(parents=True,exist_ok=True)
-                args=[ART/"sheets"/sheet,"-crop",f"{w}x{h}+{x}+{y}","+repage","-filter","Lanczos","-resize",f"{inner}x{inner}!"]
-                if size<512:args+=["-channel","RGB","-unsharp",sharp,"+channel"]
+                args=[Path(temp)/(name+".miff"), "-filter", "Lanczos",
+                      "-resize", f"{inner}x{inner}!", "-channel", "RGB",
+                      "-sigmoidal-contrast", contrast, "-unsharp", sharp, "+channel"]
                 args+=["-alpha","on",mask,"-compose","DstIn","-composite","-gravity","center","-background","none","-compose","over","-extent",f"{size}x{size}","-strip","-depth","8",f"PNG32:{d/name}.png"]
                 run(cmd,*args)
                 for alias in aliases:

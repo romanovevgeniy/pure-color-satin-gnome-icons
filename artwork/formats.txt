@@ -1,0 +1,32 @@
+PDF application-pdf
+DOCX application-vnd.openxmlformats-officedocument.wordprocessingml.document
+XLSX application-vnd.openxmlformats-officedocument.spreadsheetml.sheet
+PPTX application-vnd.openxmlformats-officedocument.presentationml.presentation
+ZIP application-zip application-x-zip-compressed
+RAR application-vnd.rar application-x-rar application-x-rar-compressed
+TAR application-x-tar application-x-compressed-tar application-x-xz-compressed-tar application-x-bzip-compressed-tar
+7Z application-x-7z-compressed
+PNG image-png
+JPG image-jpeg
+SVG image-svg+xml image-svg image-svg+xml-compressed
+WEBP image-webp
+MP3 audio-mpeg audio-mp3
+FLAC audio-flac audio-x-flac
+MP4 video-mp4
+MKV video-x-matroska video-matroska
+GO text-x-go text-x-gosrc
+PY text-x-python text-x-python3 application-x-python
+JS text-javascript application-javascript application-x-javascript
+RS text-rust text-x-rust
+SQL application-sql text-x-sql
+JSON application-json text-json
+YAML application-yaml application-x-yaml text-x-yaml
+TOML application-toml text-x-toml
+MD text-markdown text-x-markdown
+RPM application-x-rpm
+DEB application-vnd.debian.binary-package application-x-deb application-x-debian-package
+APP application-vnd.appimage application-x-iso9660-appimage application-x-appimage
+TXT text-plain
+SH application-x-shellscript text-x-shellscript
+TS text-typescript application-typescript
+CSS text-css

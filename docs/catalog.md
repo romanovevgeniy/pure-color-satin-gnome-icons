@@ -1,6 +1,8 @@
 # Full icon catalog
 
-175 applications and two trash states. Aliases are best effort; report additional package identifiers in Issues.
+256 applications, 16 folders, two trash states and 32 file types. Launcher names and MIME detection vary by distribution.
+
+## Applications
 
 | Primary identifier | Additional aliases |
 | --- | --- |
@@ -15,7 +17,7 @@
 | `org.onlyoffice.desktopeditors` | `onlyoffice-desktopeditors` |
 | `pure-color-amnezia` | `AmneziaVPN`, `amnezia-vpn` |
 | `org.gnome.Nautilus` | `nautilus` |
-| `org.gnome.Ptyxis` | `ptyxis`, `org.gnome.Console`, `kgx`, `org.gnome.Terminal`, `gnome-terminal`, `utilities-terminal` |
+| `org.gnome.Ptyxis` | `ptyxis`, `org.gnome.Terminal`, `gnome-terminal`, `utilities-terminal` |
 | `org.gnome.Boxes` | `gnome-boxes` |
 | `btop` | — |
 | `org.mozilla.thunderbird` | `thunderbird` |
@@ -44,8 +46,6 @@
 | `org.gnome.Software` | `gnome-software` |
 | `org.gnome.clocks` | `gnome-clocks` |
 | `org.gnome.font-viewer` | `gnome-font-viewer` |
-| `user-trash` | — |
-| `user-trash-full` | — |
 | `google-chrome` | `google-chrome-stable`, `com.google.Chrome` |
 | `chromium` | `chromium-browser`, `org.chromium.Chromium` |
 | `brave-browser` | `brave`, `com.brave.Browser` |
@@ -181,3 +181,144 @@
 | `ardour` | `ardour8`, `ardour9`, `org.ardour.Ardour` |
 | `reaper` | `cockos-reaper`, `fm.reaper.Reaper` |
 | `com.github.wwmm.easyeffects` | `easyeffects` |
+| `cursor` | `Cursor`, `co.anysphere.Cursor` |
+| `windsurf` | `Windsurf` |
+| `antigravity` | `google-antigravity` |
+| `datagrip` | `jetbrains-datagrip`, `com.jetbrains.DataGrip` |
+| `pgadmin4` | `pgadmin`, `org.pgadmin.pgadmin4` |
+| `beekeeper-studio` | `io.beekeeperstudio.Studio` |
+| `redisinsight` | `redis-insight` |
+| `mongodb-compass` | `mongodb-compass-community` |
+| `wireshark` | `org.wireshark.Wireshark` |
+| `openvpn` | `openvpn3` |
+| `amneziawg` | `AmneziaWG` |
+| `fastfetch` | — |
+| `calf` | `calfjackhost` |
+| `org.pulseaudio.pavucontrol` | `pavucontrol`, `multimedia-volume-control` |
+| `openrgb` | `org.openrgb.OpenRGB` |
+| `bleachbit` | `org.bleachbit.BleachBit` |
+| `net.davidotek.pupgui2` | `protonup-qt` |
+| `mangohud` | `MangoHud` |
+| `gamescope` | — |
+| `org.prismlauncher.PrismLauncher` | `prismlauncher` |
+| `strawberry` | `org.strawberrymusicplayer.strawberry` |
+| `elisa` | `org.kde.elisa` |
+| `haruna` | `org.kde.haruna` |
+| `io.github.celluloid_player.Celluloid` | `celluloid` |
+| `com.github.GradienceTeam.Gradience` | `gradience` |
+| `ca.desrt.dconf-editor` | `dconf-editor` |
+| `it.mijorus.gearlever` | `gearlever` |
+| `org.flatpak.Builder` | `flatpak-builder` |
+| `de.haeckerfelix.Fragments` | `fragments` |
+| `io.bassi.Amberol` | `amberol` |
+| `de.haeckerfelix.Shortwave` | `shortwave` |
+| `org.gnome.Podcasts` | `gnome-podcasts` |
+| `rider` | `jetbrains-rider`, `com.jetbrains.Rider` |
+| `clion` | `jetbrains-clion`, `com.jetbrains.CLion` |
+| `phpstorm` | `jetbrains-phpstorm`, `com.jetbrains.PhpStorm` |
+| `rubymine` | `jetbrains-rubymine`, `com.jetbrains.RubyMine` |
+| `eclipse` | `org.eclipse.Java` |
+| `netbeans` | `apache-netbeans`, `org.apache.netbeans` |
+| `code-insiders` | `visual-studio-code-insiders`, `com.visualstudio.code.insiders` |
+| `emacs` | `org.gnu.emacs` |
+| `jupyterlab` | `jupyter-lab` |
+| `rstudio` | `org.rstudio.RStudio` |
+| `arduino-ide` | `arduino`, `cc.arduino.IDE2` |
+| `qtcreator` | `QtProject-qtcreator`, `org.qtproject.qtcreator` |
+| `gitkraken` | `com.axosoft.GitKraken` |
+| `git-cola` | — |
+| `meld` | `org.gnome.meld` |
+| `lazygit` | — |
+| `firefox-nightly` | `org.mozilla.FirefoxNightly` |
+| `floorp` | `one.ablaze.floorp` |
+| `ungoogled-chromium` | `com.github.Eloston.UngoogledChromium` |
+| `org.gnome.Epiphany` | `epiphany` |
+| `google-drive` | — |
+| `dropbox` | `com.dropbox.Client` |
+| `megasync` | `nz.mega.MEGAsync` |
+| `seafile` | `seafile-client`, `com.seafile.Client` |
+| `vesktop` | `dev.vencord.Vesktop` |
+| `betterbird` | `eu.betterbird.Betterbird` |
+| `zulip` | `org.zulip.Zulip` |
+| `mattermost-desktop` | `com.mattermost.Desktop` |
+| `bittorrent` | — |
+| `deluge` | `org.deluge_torrent.deluge` |
+| `filelight` | `org.kde.filelight` |
+| `partitionmanager` | `org.kde.partitionmanager` |
+| `rawtherapee` | `com.rawtherapee.RawTherapee` |
+| `digikam` | `org.kde.digikam` |
+| `gmic` | `gmic-qt` |
+| `aseprite` | `org.aseprite.Aseprite` |
+| `musescore` | `org.musescore.MuseScore`, `org.musescore.MuseScore4` |
+| `lmms` | `io.lmms.LMMS` |
+| `mixxx` | `org.mixxx.Mixxx` |
+| `carla` | `studio.kx.carla` |
+| `retroarch` | `org.libretro.RetroArch` |
+| `dolphin-emu` | `org.DolphinEmu.dolphin-emu` |
+| `ppsspp` | `org.ppsspp.PPSSPP` |
+| `rpcs3` | `net.rpcs3.RPCS3` |
+| `playonlinux` | `com.playonlinux.PlayOnLinux4` |
+| `steamlink` | `com.valvesoftware.SteamLink` |
+| `itch` | `io.itch.itch` |
+| `gog-galaxy` | — |
+| `org.gnome.Console` | `kgx`, `gnome-console` |
+
+## Folders and trash
+
+| Primary identifier | Additional aliases |
+| --- | --- |
+| `user-trash` | — |
+| `user-trash-full` | — |
+| `folder` | `inode-directory`, `folder-open`, `folder-drag-accept` |
+| `user-home` | `folder-home` |
+| `folder-download` | `folder-downloads` |
+| `folder-documents` | — |
+| `folder-pictures` | `folder-images` |
+| `folder-music` | — |
+| `folder-videos` | `folder-video` |
+| `user-desktop` | `folder-desktop` |
+| `folder-projects` | `folder-development`, `folder-code` |
+| `folder-cloud` | — |
+| `folder-remote` | `folder-network` |
+| `folder-locked` | `folder-private` |
+| `folder-publicshare` | `folder-shared` |
+| `folder-templates` | — |
+| `folder-favorites` | `folder-favourite` |
+| `folder-git` | — |
+
+## File types
+
+| Primary identifier | Additional aliases |
+| --- | --- |
+| `application-pdf` | — |
+| `application-vnd.openxmlformats-officedocument.wordprocessingml.document` | — |
+| `application-vnd.openxmlformats-officedocument.spreadsheetml.sheet` | — |
+| `application-vnd.openxmlformats-officedocument.presentationml.presentation` | — |
+| `application-zip` | `application-x-zip-compressed` |
+| `application-vnd.rar` | `application-x-rar`, `application-x-rar-compressed` |
+| `application-x-tar` | `application-x-compressed-tar`, `application-x-xz-compressed-tar`, `application-x-bzip-compressed-tar` |
+| `application-x-7z-compressed` | — |
+| `image-png` | — |
+| `image-jpeg` | — |
+| `image-svg+xml` | `image-svg`, `image-svg+xml-compressed` |
+| `image-webp` | — |
+| `audio-mpeg` | `audio-mp3` |
+| `audio-flac` | `audio-x-flac` |
+| `video-mp4` | — |
+| `video-x-matroska` | `video-matroska` |
+| `text-x-go` | `text-x-gosrc` |
+| `text-x-python` | `text-x-python3`, `application-x-python` |
+| `text-javascript` | `application-javascript`, `application-x-javascript` |
+| `text-rust` | `text-x-rust` |
+| `application-sql` | `text-x-sql` |
+| `application-json` | `text-json` |
+| `application-yaml` | `application-x-yaml`, `text-x-yaml` |
+| `application-toml` | `text-x-toml` |
+| `text-markdown` | `text-x-markdown` |
+| `application-x-rpm` | — |
+| `application-vnd.debian.binary-package` | `application-x-deb`, `application-x-debian-package` |
+| `application-vnd.appimage` | `application-x-iso9660-appimage`, `application-x-appimage` |
+| `text-plain` | — |
+| `application-x-shellscript` | `text-x-shellscript` |
+| `text-typescript` | `application-typescript` |
+| `text-css` | — |

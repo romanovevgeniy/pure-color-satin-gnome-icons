@@ -6,11 +6,14 @@
 
 ![Коллекция Pure Color Satin](docs/preview.webp)
 
-**256 иконок приложений · 32 папки · 32 типа файлов · 2 состояния корзины · 10 размеров · GNOME**
+**256 иконок приложений · 39 папок · 32 типа файлов · 2 состояния корзины · 10 размеров · GNOME**
 
 В коллекции есть ChatGPT, Claude, Gemini, Ollama, IDE JetBrains, терминалы, графические редакторы и игры. [Все идентификаторы иконок](docs/catalog.md).
 
 ![Папки и типы файлов Satin](docs/files.webp)
+
+![Camera · Screenshots · Stage · Wallpapers · Снимки экрана](docs/pictures.webp)
+![AnyDesk · Camera · Recordings](docs/videos.webp)
 
 Файловый менеджер выбирает значки по MIME-типу. Предпросмотр содержимого может заменить значок. Для некоторых папок, например Git и облачных хранилищ, значок нужно выбрать вручную. В размерах 16 и 24 пикселя папки, файлы и восемь приложений GNOME используют упрощённые рисунки.
 
@@ -47,9 +50,9 @@ python3 install.py --fix-launchers
 
 | Дистрибутив | Команда |
 | --- | --- |
-| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_1.1.0_all.deb` |
-| Fedora и производные | `sudo dnf install ./pure-color-satin-gnome-icons-1.1.0-1.noarch.rpm` |
-| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-1.1.0-1.noarch.rpm` |
+| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_1.2.0_all.deb` |
+| Fedora и производные | `sudo dnf install ./pure-color-satin-gnome-icons-1.2.0-1.noarch.rpm` |
+| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-1.2.0-1.noarch.rpm` |
 | Arch, Manjaro, остальные Linux | Распаковать универсальный архив `.tar.gz` и выполнить `python3 install.py` внутри папки. |
 
 Используй фактическую версию имени скачанного файла. DEB/RPM устанавливают тему в `/usr/share/icons` для всех пользователей и не меняют личные настройки. ImageMagick не нужен. В GNOME выбери Pure Color Satin Crisp через GNOME Tweaks или командой:
@@ -139,4 +142,8 @@ python3 tools/folders.py --apply  # назначить значки
 python3 tools/folders.py --undo   # отменить назначения
 ```
 
-Скрипт проверяет только непосредственные подпапки домашнего каталога, Documents и Projects (также Документы и Проекты). Он пропускает символические ссылки и папки с собственными значками. Полный список имён есть в [скрипте](tools/folders.py). Для новых папок повтори команду с `--apply`. Фоновая служба не нужна. Перед удалением темы выполни `--undo`.
+Скрипт проверяет только непосредственные подпапки домашнего каталога, Documents, Projects, Pictures и Videos (также Документы, Проекты, Изображения и Видео). Он пропускает символические ссылки и папки с собственными значками. Полный список имён есть в [скрипте](tools/folders.py). Для новых папок повтори команду с `--apply`. Фоновая служба не нужна. Перед удалением темы выполни `--undo`.
+
+Для Camera, Screenshots, Снимки экрана, Stage и Wallpapers в Pictures используй `python3 tools/folders.py --apply --pictures-only`. Чтобы отменить только эти назначения, замени `--apply` на `--undo`.
+
+Для AnyDesk, Camera и Recordings в Videos используй `--videos-only`. Для обеих папок сразу выполни `python3 tools/folders.py --apply --media-only`.

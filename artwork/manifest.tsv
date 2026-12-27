@@ -288,6 +288,13 @@
 25-workspaces.png|folder-design|384,1152,384,384||places
 25-workspaces.png|folder-scripts|768,1152,384,384||places
 25-workspaces.png|folder-calendar|1152,1152,384,384||places
+26-pictures.png|folder-camera|0,0,384,384||places
+26-pictures.png|folder-screenshots|384,0,384,384||places
+26-pictures.png|folder-stage|768,0,384,384||places
+26-pictures.png|folder-wallpapers|1152,0,384,384||places
+27-videos.png|folder-anydesk|0,0,384,384||places
+27-videos.png|folder-video-camera|384,0,384,384||places
+27-videos.png|folder-recordings|768,0,384,384||places
 22-formats.png|application-pdf|0,0,384,384||mimetypes
 22-formats.png|application-vnd.openxmlformats-officedocument.wordprocessingml.document|384,0,384,384||mimetypes
 22-formats.png|application-vnd.openxmlformats-officedocument.spreadsheetml.sheet|768,0,384,384||mimetypes

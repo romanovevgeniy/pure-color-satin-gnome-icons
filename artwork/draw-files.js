@@ -43,12 +43,12 @@ function file(i,tiny){
  (tiny?'':'<path d="'+glyph[k]+'" stroke="'+c+'" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')+
  '<rect x="9" y="'+(tiny?32:54)+'" width="82" height="'+(tiny?56:34)+'" rx="6" fill="'+c+'"/><text x="50" y="'+(tiny?75:79)+'" fill="white" text-anchor="middle" font-family="Noto Sans" font-weight="900" font-size="'+(tiny?(word.length===1?45:36):tag.length===4?22:25)+'">'+word+'</text>';
 }
-function sheet(name,fn,tiny){
+function sheet(name,fn,tiny,rows=4,cols=4){
  const unit=tiny?96:384;
- let svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+4*unit+'" height="'+(name==='24-apps'?2:4)*unit+'" viewBox="0 0 400 '+(name==='24-apps'?200:400)+'"><defs>'+
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+cols*unit+'" height="'+rows*unit+'" viewBox="0 0 '+(100*cols)+' '+(100*rows)+'"><defs>'+
  gradient('tab',['5585ce','163f84'])+gradient('face',['88c7ff','62a7f5','4382e0'])+gradient('paper',['ffffff','edf2fb','c6d3e6'])+gradient('fold',['d0dcee','97abc8'])+'</defs>';
- for(let i=0;i<(name==='24-apps'?8:16);i++)svg+='<g transform="translate('+100*(i%4)+' '+100*Math.floor(i/4)+')">'+fn(i,tiny)+'</g>';
- const Cairo=imports.cairo; const surface=new Cairo.ImageSurface(Cairo.Format.ARGB32,4*unit,(name==='24-apps'?2:4)*unit); Rsvg.Handle.new_from_data(new TextEncoder().encode(svg+'</svg>')).render_cairo(new Cairo.Context(surface));
+ for(let i=0;i<(cols*rows);i++)svg+='<g transform="translate('+100*(i%cols)+' '+100*Math.floor(i/cols)+')">'+fn(i,tiny)+'</g>';
+ const Cairo=imports.cairo; const surface=new Cairo.ImageSurface(Cairo.Format.ARGB32,cols*unit,rows*unit); Rsvg.Handle.new_from_data(new TextEncoder().encode(svg+'</svg>')).render_cairo(new Cairo.Context(surface));
  surface.writeToPNG('artwork/sheets/'+name+(tiny?'-small':'')+'.png');
 }
 for(const tiny of [false,true]){
@@ -72,7 +72,7 @@ function app(i){
  const [a,b,mark]=compactApps[i];
  return gradient('app'+i,[a,b])+'<rect width="100" height="100" fill="url(#app'+i+')"/>'+mark;
 }
-sheet('24-apps',app,true);
+sheet('24-apps',app,true,2);
 
 // Named folders, in the same order as sheet 25 in the manifest.
 marks.push(
@@ -94,3 +94,20 @@ marks.push(
 'M28 30H72V72H28ZM40 20V30M60 20V30M28 44H72M41 57H59'
 );
 for(const tiny of [false,true])sheet('25-workspaces',(i,t)=>folder(i+16,t),tiny);
+
+// Pictures: camera, screen capture, staging layers, desktop wallpaper.
+marks.push(
+'M19 39H34L40 29H60L66 39H81V75H19ZM62 56A12 12 0 1 1 38 56A12 12 0 1 1 62 56Z',
+'M19 43V28H34M66 28H81V43M81 59V74H66M34 74H19V59M37 43H63V59H37Z',
+'M17 39L50 24L83 39L50 54ZM20 52L50 66L80 52M20 65L50 79L80 65',
+'M17 29H83V67H17ZM18 61L38 42L55 58L65 49L82 64M65 39h.5M38 78H62M50 68V77'
+);
+for(const tiny of [false,true])sheet('26-pictures',(i,t)=>folder(i+32,t),tiny,1);
+
+// Videos: remote sessions, video camera and recordings.
+marks.push(
+'M15 51L39 27L63 51L39 75ZM61 28L84 51L61 74',
+'M18 33H59V70H18ZM59 46L82 33V70L59 57Z',
+'M77 51A27 27 0 1 1 23 51A27 27 0 1 1 77 51ZM58 51A8 8 0 1 1 42 51A8 8 0 1 1 58 51ZM45 50H55M45 52H55'
+);
+for(const tiny of [false,true])sheet('27-videos',(i,t)=>folder(i+36,t),tiny,1,3);

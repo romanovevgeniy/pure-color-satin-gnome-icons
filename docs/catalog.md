@@ -1,6 +1,6 @@
 # Full icon catalog
 
-256 applications, 16 folders, two trash states and 32 file types. Launcher names and MIME detection vary by distribution.
+256 applications, 32 folders, two trash states and 32 file types. Launcher names and MIME detection vary by distribution.
 
 ## Applications
 
@@ -285,6 +285,22 @@
 | `folder-templates` | — |
 | `folder-favorites` | `folder-favourite` |
 | `folder-git` | — |
+| `folder-codex` | — |
+| `folder-backup` | — |
+| `folder-gnome-backup` | — |
+| `folder-sources` | — |
+| `folder-go` | — |
+| `folder-bruno` | — |
+| `folder-monitoring` | — |
+| `folder-print` | — |
+| `folder-learning` | — |
+| `folder-personal` | — |
+| `folder-sandbox` | — |
+| `folder-archive` | — |
+| `folder-packages` | — |
+| `folder-design` | — |
+| `folder-scripts` | — |
+| `folder-calendar` | — |
 
 ## File types
 

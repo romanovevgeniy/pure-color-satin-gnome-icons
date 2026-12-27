@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Added 16 folder designs and an optional Nautilus assignment tool with preview and undo.
+
 ## 1.0.0
 
 - Expanded the catalog to 256 application designs, including ChatGPT and Calf.

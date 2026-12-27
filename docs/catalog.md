@@ -1,6 +1,6 @@
 # Full icon catalog
 
-256 applications, 63 folders, two trash states and 32 file types. Launcher names and MIME detection vary by distribution.
+256 applications, 99 folders, 16 devices, two trash states and 56 file types. Launcher names and MIME detection vary by distribution.
 
 ## Applications
 
@@ -400,3 +400,99 @@ Preview order runs left to right, four icons per row. Match in home, Documents, 
 | `folder-nextcloud` | Nextcloud |
 | `folder-onedrive` | OneDrive |
 | `folder-google-drive` | Google Drive, GoogleDrive |
+
+## System and project folders
+
+| Icon | Aliases |
+| --- | --- |
+| `folder-etc` | — |
+| `folder-system-home` | — |
+| `folder-boot` | — |
+| `folder-usr` | — |
+| `folder-var` | — |
+| `folder-tmp` | — |
+| `folder-dev` | — |
+| `folder-opt` | — |
+| `folder-mnt` | — |
+| `folder-root` | — |
+| `folder-config` | — |
+| `folder-ssh` | — |
+| `folder-local` | — |
+| `folder-cache` | — |
+| `folder-cmd` | — |
+| `folder-internal` | — |
+
+## Development and Linux folders
+
+| Icon | Aliases |
+| --- | --- |
+| `folder-pkg` | — |
+| `folder-api` | — |
+| `folder-handlers` | — |
+| `folder-middleware` | — |
+| `folder-models` | — |
+| `folder-repository` | — |
+| `folder-service` | — |
+| `folder-migrations` | — |
+| `folder-database` | — |
+| `folder-deploy` | — |
+| `folder-configs` | — |
+| `folder-tests` | — |
+| `folder-docs` | — |
+| `folder-assets` | — |
+| `folder-modules` | — |
+| `folder-vendor` | — |
+| `folder-build` | — |
+| `folder-dist` | — |
+| `folder-bin` | — |
+| `folder-lib` | — |
+
+## Devices
+
+| Icon | Aliases |
+| --- | --- |
+| `drive-harddisk` | `drive-harddisk-ata`, `drive-harddisk-sata` |
+| `drive-harddisk-solidstate` | `drive-harddisk-ssd`, `drive-harddisk-nvme`, `drive-harddisk-solidstate-nvme` |
+| `drive-removable-media` | `drive-removable-media-usb`, `media-removable`, `media-flash-usb` |
+| `drive-harddisk-usb` | `drive-harddisk-external` |
+| `media-flash-sd` | `media-flash`, `media-flash-sd-mmc`, `media-flash-mmc` |
+| `media-flash-microsd` | `media-flash-sd-micro` |
+| `phone` | `phone-smartphone`, `phone-apple-iphone`, `phone-android` |
+| `tablet` | `computer-tablet` |
+| `audio-headphones` | `audio-headset` |
+| `audio-speakers` | `audio-speaker` |
+| `video-display` | — |
+| `printer` | `printer-network` |
+| `network-server` | `network-nas` |
+| `bluetooth` | `bluetooth-active` |
+| `computer` | `computer-laptop`, `laptop` |
+| `drive-optical` | `media-optical`, `media-optical-cd`, `media-optical-dvd` |
+
+## Additional file types
+
+| Icon | Aliases |
+| --- | --- |
+| `text-x-go-mod` | — |
+| `text-x-go-sum` | — |
+| `text-x-dockerfile` | `text-x-containerfile` |
+| `text-x-compose` | — |
+| `text-x-dotenv` | — |
+| `text-x-gitignore` | — |
+| `text-html` | — |
+| `application-xml` | `text-xml` |
+| `text-x-ini` | — |
+| `text-x-config` | — |
+| `text-x-log` | — |
+| `text-x-systemd-unit` | — |
+| `application-x-pem-file` | — |
+| `application-x-pem-key` | — |
+| `application-pkix-cert` | `application-x-x509-ca-cert` |
+| `application-vnd.efi.iso` | `application-x-cd-image`, `application-x-iso9660-image` |
+| `application-vnd.efi.img` | `application-x-raw-disk-image` |
+| `application-x-qemu-disk` | — |
+| `application-vnd.flatpak` | — |
+| `application-vnd.flatpak.ref` | — |
+| `image-vnd.adobe.photoshop` | `image-x-psd` |
+| `application-illustrator` | — |
+| `application-x-blender` | — |
+| `image-x-xcf` | — |

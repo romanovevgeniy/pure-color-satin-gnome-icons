@@ -6,7 +6,7 @@ A GNOME icon theme with dimensional, matte-satin artwork, rich colors and consis
 
 ![Pure Color Satin — icon collection](docs/preview.webp)
 
-**256 app designs · 39 folders · 32 file types · 2 trash states · 10 native sizes · GNOME**
+**256 app designs · 63 folders · 32 file types · 2 trash states · 10 native sizes · GNOME**
 
 Includes ChatGPT, Claude, Gemini, Ollama, JetBrains IDEs, Linux terminals, creative tools and games. [Browse all identifiers](docs/catalog.md).
 
@@ -54,9 +54,9 @@ Download the package from [GitHub Releases](https://github.com/romanovevgeniy/pu
 
 | Distribution | Package / command |
 | --- | --- |
-| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_1.2.0_all.deb` |
-| Fedora / DNF-based | `sudo dnf install ./pure-color-satin-gnome-icons-1.2.0-1.noarch.rpm` |
-| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-1.2.0-1.noarch.rpm` |
+| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_1.3.0_all.deb` |
+| Fedora / DNF-based | `sudo dnf install ./pure-color-satin-gnome-icons-1.3.0-1.noarch.rpm` |
+| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-1.3.0-1.noarch.rpm` |
 | Arch, Manjaro, other Linux distributions | Extract the portable `.tar.gz` and run `python3 install.py` inside the folder. |
 
 Use the actual downloaded version in the filename. The packages are architecture-independent and need no ImageMagick at installation time. DEB/RPM install under `/usr/share/icons` without changing personal settings; activate the theme using GNOME Tweaks or:
@@ -163,8 +163,22 @@ python3 tools/folders.py --apply  # assign matching icons
 python3 tools/folders.py --undo   # remove assignments
 ```
 
-Only immediate children of home, Documents, Projects, Pictures and Videos (including Документы, Проекты, Изображения and Видео) are considered. Existing custom icons and symlinks are skipped. See the [name list](tools/folders.py). Run the assignment again for newly created folders. No background service is installed. Run the undo command before removing the theme.
+The tool checks direct children of home, Documents, Projects, Downloads, Pictures and Videos, including Russian equivalents, plus `~/Postman/files`. Existing custom icons and symlinks are skipped. See the [name list](tools/folders.py). Run the assignment again for newly created folders. No background service is installed. Run the undo command before removing the theme.
 
 Use `python3 tools/folders.py --apply --pictures-only` for Camera, Screenshots, Снимки экрана, Stage and Wallpapers. Replace `--apply` with `--undo` to reset only these assignments.
 
 Use `--videos-only` for AnyDesk, Camera and Recordings under Videos, or `python3 tools/folders.py --apply --media-only` to handle Pictures and Videos together.
+
+### Application folders
+
+![Application folders](docs/app-folders.webp)
+
+After installing the theme, run one of these commands in a GNOME terminal.
+
+```bash
+python3 tools/folders.py --apps-only           # preview
+python3 tools/folders.py --apps-only --apply   # assign
+python3 tools/folders.py --apps-only --undo    # reset only this group
+```
+
+Names match exactly, ignoring case. Examples include `~/Documents/Claude`, `~/.claude`, `~/Postman` and `~/Postman/files`. The [name list](docs/catalog.md#application-folder-names) includes user-created names. Actual paths depend on application settings. The tool does not create application folders. Repeat assignment after new folders appear.

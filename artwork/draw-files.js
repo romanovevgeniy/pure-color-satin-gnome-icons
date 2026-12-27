@@ -23,8 +23,7 @@ const marks=[
 function gradient(id,colors){
  return '<linearGradient id="'+id+'" x2=".25" y2="1">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="#'+c+'"/>').join('')+'</linearGradient>';
 }
-function folder(i,tiny){
- const mark=marks[i];
+function folder(i,tiny,mark=marks[i]){
  const face='M6 37Q6 29 14 29H86Q94 29 94 37L91 80Q90 87 83 87H17Q10 87 9 80Z';
  return '<path fill="url(#tab)" d="M7 78V21Q7 13 15 13H37Q41 13 45 17L50 21H85Q93 21 93 29V78Z"/>'+
  (tiny?'':'<rect x="12" y="24" width="76" height="25" rx="5" fill="#d9ebff"/>')+
@@ -111,3 +110,45 @@ marks.push(
 'M77 51A27 27 0 1 1 23 51A27 27 0 1 1 77 51ZM58 51A8 8 0 1 1 42 51A8 8 0 1 1 58 51ZM45 50H55M45 52H55'
 );
 for(const tiny of [false,true])sheet('27-videos',(i,t)=>folder(i+36,t),tiny,1,3);
+
+// Application folders. Keep the standard tab and vary only the inset mark.
+function radial(count, ray) {
+ return Array.from({length:count}, (_,i) => {
+  const a=i*2*Math.PI/count;
+  return ray((x,y)=>[50+x*Math.cos(a)-y*Math.sin(a),51+x*Math.sin(a)+y*Math.cos(a)].map(Math.round).join(' '));
+ }).join('');
+}
+const burst=n=>radial(n,p=>'M50 51L'+p(32,0));
+const knot=radial(6,p=>"M"+p(12,-7)+"L"+p(12,15)+"Q"+p(12,35)+" "+p(-7,30)+"L"+p(-18,23));
+marks.push(
+burst(12),
+'M20 79L32 56L59 29L72 42L45 69ZM59 29Q75 13 82 25Q88 34 72 42M35 56L44 65M52 38L39 37L24 52L37 53',
+knot,
+'M50 17Q54 46 84 51Q54 55 50 85Q46 55 16 51Q46 46 50 17Z',
+'M50 18L79 35V67L50 84L21 67V35ZM21 35L50 52L79 35M50 52V84M50 52L34 36',
+'M20 35L27 30L67 60V24L79 30V72L67 78V42L27 72L20 67L67 24M20 35L67 78',
+'M32 76V67Q14 56 24 38L23 25L38 31Q50 27 62 31L77 25L76 38Q86 56 67 67V76M32 69Q19 73 14 63M43 66H57',
+'M15 51H71L83 42Q75 74 45 74Q21 74 15 51ZM27 41H29M42 41H44M57 41H59M42 28H44',
+'M21 21H79V81H21ZM46 34V49Q46 60 34 56M54 34H68M61 34V55M33 69H48',
+'M25 54A25 25 0 0 1 75 54M34 34L27 23M66 34L73 23M39 45H40M60 45H61M31 76L50 54L69 76M39 67H61',
+'M21 70V30H35Q51 30 51 43T35 56H21M79 36Q58 20 58 51T79 66',
+'M23 31H43M33 31V71M23 71H43M69 31V60Q69 78 51 69M57 31H79',
+'M43 22L65 18L79 52L58 83L27 72L21 53ZM43 22L41 53L58 83M41 53L65 18',
+'M22 26L68 21L79 31V76L34 81L22 69ZM22 26L34 36L79 31M34 36V81M45 66V46L67 64V43',
+'M26 28H74L26 74H74M34 51H66',
+'M20 28V75H33V28ZM37 23H50V75H37ZM56 33L68 29L82 71L70 75Z',
+'M15 49L83 23L68 79L44 62L34 71L32 56ZM32 56L67 35L44 62',
+'M34 66L29 73L15 66Q16 44 28 31L39 28M61 28L72 31Q84 44 85 66L71 73L66 66M28 60Q50 73 72 60M38 49H39M61 49H62M32 36Q50 31 68 36',
+'M18 33H50Q60 33 60 44V69H30Q18 69 18 57ZM60 46L81 34V68L60 56',
+'M15 53L36 63M42 53L54 36M49 63L68 50M79 37A14 14 0 1 1 51 37A14 14 0 1 1 79 37ZM51 65A11 11 0 1 1 29 65A11 11 0 1 1 51 65Z',
+'M16 35L33 24L50 35L67 24L84 35L67 46L84 57L67 68L50 57L33 68L16 57L33 46ZM33 46L50 35L67 46L50 57ZM40 73L50 80L60 73',
+'M65 51A15 15 0 1 1 35 51A15 15 0 1 1 65 51ZM35 51H28M65 51H72M28 51A8 8 0 1 1 12 51A8 8 0 1 1 28 51M88 51A8 8 0 1 1 72 51A8 8 0 1 1 88 51',
+'M26 69A13 13 0 0 1 22 44Q27 34 39 38Q56 14 72 44A13 13 0 0 1 75 69ZM22 44Q38 39 53 54Q63 43 72 44',
+'M15 60L38 22H61L85 61L73 79H27ZM38 22L61 61H85M15 60H61M27 79L50 41'
+);
+function applicationFolder(i,tiny) {
+ const index=39+i;
+ if(i===0 && tiny) return folder(index,tiny,burst(8));
+ return folder(index,tiny);
+}
+for(const tiny of [false,true])sheet('28-app-folders',applicationFolder,tiny,6);

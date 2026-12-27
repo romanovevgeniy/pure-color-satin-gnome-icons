@@ -1,6 +1,6 @@
 # Full icon catalog
 
-256 applications, 39 folders, two trash states and 32 file types. Launcher names and MIME detection vary by distribution.
+256 applications, 63 folders, two trash states and 32 file types. Launcher names and MIME detection vary by distribution.
 
 ## Applications
 
@@ -308,6 +308,30 @@
 | `folder-anydesk` | — |
 | `folder-video-camera` | — |
 | `folder-recordings` | — |
+| `folder-claude` | — |
+| `folder-postman` | — |
+| `folder-chatgpt` | — |
+| `folder-gemini` | — |
+| `folder-cursor` | — |
+| `folder-vscode` | — |
+| `folder-github` | — |
+| `folder-docker` | — |
+| `folder-jetbrains` | — |
+| `folder-android-studio` | — |
+| `folder-pycharm` | — |
+| `folder-idea` | — |
+| `folder-obsidian` | — |
+| `folder-notion` | — |
+| `folder-zotero` | — |
+| `folder-calibre` | — |
+| `folder-telegram` | — |
+| `folder-discord` | — |
+| `folder-zoom` | — |
+| `folder-steam` | — |
+| `folder-dropbox` | — |
+| `folder-nextcloud` | — |
+| `folder-onedrive` | — |
+| `folder-google-drive` | — |
 
 ## File types
 
@@ -345,3 +369,34 @@
 | `application-x-shellscript` | `text-x-shellscript` |
 | `text-typescript` | `application-typescript` |
 | `text-css` | — |
+
+## Application folder names
+
+Preview order runs left to right, four icons per row. Match in home, Documents, Downloads or Projects. Additional exact paths include `~/.claude` and `~/Postman/files`.
+
+| Icon | Recognized names |
+| --- | --- |
+| `folder-claude` | Claude, Claude Code, Claude Projects |
+| `folder-postman` | Postman, Postman Collections |
+| `folder-chatgpt` | ChatGPT, ChatGPT Desktop |
+| `folder-gemini` | Gemini, Gemini CLI |
+| `folder-cursor` | Cursor, Cursor Projects |
+| `folder-vscode` | VSCode, VS Code, Visual Studio Code |
+| `folder-github` | GitHub, GitHub Desktop |
+| `folder-docker` | Docker, Docker Desktop |
+| `folder-jetbrains` | JetBrains, JetBrainsProjects |
+| `folder-android-studio` | AndroidStudioProjects, Android Studio Projects, Android Studio |
+| `folder-pycharm` | PyCharmProjects, PyCharm Projects, PyCharm |
+| `folder-idea` | IdeaProjects, IntelliJ IDEA, IntelliJ Projects |
+| `folder-obsidian` | Obsidian, Obsidian Vault, Obsidian Vaults |
+| `folder-notion` | Notion |
+| `folder-zotero` | Zotero |
+| `folder-calibre` | Calibre Library, Calibre, Библиотека calibre |
+| `folder-telegram` | Telegram, Telegram Desktop |
+| `folder-discord` | Discord |
+| `folder-zoom` | Zoom |
+| `folder-steam` | Steam, SteamLibrary, Steam Library |
+| `folder-dropbox` | Dropbox |
+| `folder-nextcloud` | Nextcloud |
+| `folder-onedrive` | OneDrive |
+| `folder-google-drive` | Google Drive, GoogleDrive |

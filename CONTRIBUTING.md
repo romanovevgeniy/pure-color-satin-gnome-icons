@@ -38,3 +38,9 @@ The icon name must match the launcher `Icon=` value. Prefer aliases for packages
 - Accessibility and contrast checks against light and dark backgrounds.
 
 Code contributions are under MIT. Artwork submissions need an explicit provenance note and permission to share the submitted image; see ARTWORK.md.
+
+### Folder, file and small-size artwork
+
+The manifest accepts an optional fifth field for the FreeDesktop context. It defaults to `apps`. Use `places` for folders and trash, and `mimetypes` for file associations. Keep full and compact transparent sheets aligned on 384 and 96 pixel grids respectively. The order in `APP_SMALL` corresponds to the eight compact app glyphs in the drawing script.
+
+To edit the geometry or labels, use `artwork/draw-files.js` and `artwork/formats.txt`. Run `gjs artwork/draw-files.js` from the repository root with librsvg, Cairo and Noto Sans installed. Review changes and update checksums. Regular users do not need these drawing dependencies.

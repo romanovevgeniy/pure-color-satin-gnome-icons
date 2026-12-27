@@ -6,9 +6,13 @@ A GNOME icon theme with dimensional, matte-satin artwork, rich colors and consis
 
 ![Pure Color Satin — icon collection](docs/preview.webp)
 
-**175 application designs · 2 trash states · 10 native sizes · GNOME**
+**256 app designs · 16 folders · 32 file types · 2 trash states · 10 native sizes · GNOME**
 
 Includes ChatGPT, Claude, Gemini, Ollama, JetBrains IDEs, Linux terminals, creative tools and games. [Browse all identifiers](docs/catalog.md).
+
+![Satin folders and file types](docs/files.webp)
+
+The file manager chooses icons by MIME type. Thumbnails can take precedence. Some folders (such as Git and cloud storage) require manual selection. Small sizes use simplified artwork for folders, files and eight GNOME apps.
 
 ## Quick start
 
@@ -47,9 +51,9 @@ Download the package from [GitHub Releases](https://github.com/romanovevgeniy/pu
 
 | Distribution | Package / command |
 | --- | --- |
-| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_0.2.0_all.deb` |
-| Fedora / DNF-based | `sudo dnf install ./pure-color-satin-gnome-icons-0.2.0-1.noarch.rpm` |
-| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-0.2.0-1.noarch.rpm` |
+| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_1.0.0_all.deb` |
+| Fedora / DNF-based | `sudo dnf install ./pure-color-satin-gnome-icons-1.0.0-1.noarch.rpm` |
+| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-1.0.0-1.noarch.rpm` |
 | Arch, Manjaro, other Linux distributions | Extract the portable `.tar.gz` and run `python3 install.py` inside the folder. |
 
 Use the actual downloaded version in the filename. The packages are architecture-independent and need no ImageMagick at installation time. DEB/RPM install under `/usr/share/icons` without changing personal settings; activate the theme using GNOME Tweaks or:

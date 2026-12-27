@@ -97,7 +97,7 @@ tar -xzf %{{SOURCE0}} -C %{{buildroot}}
 %doc %{{_datadir}}/doc/{NAME}/ARTWORK.md
 %doc %{{_datadir}}/doc/{NAME}/LICENSE
 """)
-        subprocess.run([tool,"-bb","--define",f"_topdir {top}",str(spec)],check=True)
+        subprocess.run([tool,"-bb","--define",f"_topdir {top}","--define",f"_tmppath {top}",str(spec)],check=True)
         output=list((top/"RPMS").rglob("*.rpm"))
         if len(output)!=1: raise RuntimeError("Expected exactly one noarch RPM")
         shutil.copy2(output[0],dest/output[0].name)

@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
+
+- Expanded the catalog to 256 application designs, including ChatGPT and Calf.
+- Split GNOME Console from Ptyxis and refreshed 15 existing designs.
+- Added 16 folder designs and 32 file types, with compact artwork at 16 and 24 px.
+- Preserved Adwaita symbolic icons. Build workers now render up to four designs concurrently.
 
 - Added Satin designs for Blender, Darktable, Mission Center, Warehouse, HandBrake, OBS Studio and Podman Desktop, with native and Flatpak icon aliases.
 - Retained the established GIMP and Inkscape designs and the GNOME terminal aliases.

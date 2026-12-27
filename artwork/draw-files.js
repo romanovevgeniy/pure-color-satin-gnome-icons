@@ -1,0 +1,75 @@
+// Optional source authoring tool. Run from the project root with gjs.
+// Standard builds use the checked-in lossless sheets.
+const {Rsvg, GLib}=imports.gi;
+const labels=new TextDecoder().decode(GLib.file_get_contents('artwork/formats.txt')[1]).trim().split('\n').map(line=>line.split(' ')[0]);
+const marks=[
+'',
+'M24 53L50 30L76 53M32 49V74H45V60H55V74H68V49',
+'M50 26V62M32 45L50 63L68 45M27 74H73',
+'M33 26H57L69 38V76H33ZM43 49H59M43 60H55',
+'M24 31H76V72H24ZM25 63L43 45L56 58L64 51L76 64M61 41h1',
+'M44 64V34L70 28V58M44 64a9 7 0 1 1-9-7h9M70 58a9 7 0 1 1-9-7h9',
+'M34 26L74 51L34 76Z',
+'M23 31H77V65H23ZM50 65V76M38 76H62',
+'M33 37L18 51L33 65M67 37L82 51L67 65M57 29L43 73',
+'M33 69A14 14 0 0 1 32 41A19 19 0 0 1 69 45A12 12 0 0 1 68 69Z',
+'M40 28H60V46H40ZM50 46V57M28 64V57H72V64M20 64H36V77H20ZM64 64H80V77H64Z',
+'M31 47H69V76H31ZM38 47V37A12 12 0 0 1 62 37V47M50 59V64',
+'M31 45a10 10 0 1 0 0-.1M69 45a10 10 0 1 0 0-.1M14 71Q31 49 48 71M52 71Q69 49 86 71',
+'M39 36V25H70V65H60M29 37H59V76H29Z',
+'M50 26L58 42L77 45L63 58L67 76L50 67L33 76L37 58L23 45L42 42Z',
+'M34 39V64M34 39a7 7 0 1 0 0-.1M34 78a7 7 0 1 0 0-.1M66 45a7 7 0 1 0 0-.1M66 45Q66 59 34 59'
+];
+function gradient(id,colors){
+ return '<linearGradient id="'+id+'" x2=".25" y2="1">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="#'+c+'"/>').join('')+'</linearGradient>';
+}
+function folder(i,tiny){
+ const mark=marks[i];
+ const face='M6 37Q6 29 14 29H86Q94 29 94 37L91 80Q90 87 83 87H17Q10 87 9 80Z';
+ return '<path fill="url(#tab)" d="M7 78V21Q7 13 15 13H37Q41 13 45 17L50 21H85Q93 21 93 29V78Z"/>'+
+ (tiny?'':'<rect x="12" y="24" width="76" height="25" rx="5" fill="#d9ebff"/>')+
+ '<path d="'+face+'" transform="translate(0 2)" fill="#224b94"/><path d="'+face+'" fill="url(#face)" stroke="#9ccfff" stroke-width=".7"/>'+
+ (mark?'<g transform="translate(50 58) scale('+(tiny?.79:.62)+') translate(-50 -51)" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="'+(tiny?8:7)+'">'+
+ (tiny?'':'<path d="'+mark+'" transform="translate(0 1.8)" stroke="#a8d5ff"/>')+'<path d="'+mark+'" stroke="#103e80"/></g>':'');
+}
+const colors=['cb3648','2466c2','138258','d55229','b07120','8652b4','287783','4560a3','008576','3471bd','ce492f','7354bd','bd3863','8545a1','2859aa','603eb1','00849d','3261a1','b77500','a94e2f','246193','48637a','bb3c54','864683','395272','265aa1','bd2859','6b47b1','53647b','236955','2565ad','784bbb'];
+function file(i,tiny){
+ const c='#'+colors[i], tag=labels[i];
+ const shape='M14 14Q14 6 22 6H60L86 32V86Q86 94 78 94H22Q14 94 14 86Z';
+ const glyph=['M33 24H49M33 34H57M33 44H64','M44 14H50V21H44V28H50V35H44V42H50','M28 43L41 28L50 37L56 32L67 43M29 24h1','M28 32V36M38 26V42M48 19V47M58 29V39M68 32V36','M29 32L44 22V44ZM52 32L67 22V44Z','M37 24L27 34L37 44M58 24L68 34L58 44M52 20L44 47','M30 26L46 18L62 26V42L46 50L30 42ZM30 26L46 34L62 26M46 34V50'];
+ const k=i<4||i===24||i===28?0:i<8?1:i<12?2:i<14?3:i<16?4:i>=25&&i<28?6:5;
+ const word=tiny?['P','W','X','P','Z','R','T','7','P','J','S','W','♪','♪','▶','▶','Go','Py','JS','Rs','DB','{}','Y','T','M','R','D','A','T','>_','TS','#'][i]:tag;
+ return '<path d="'+shape+'" fill="url(#paper)" stroke="#8997ae" stroke-width="1.4"/><path d="M60 6L86 32H67Q60 32 60 25Z" fill="url(#fold)"/>'+
+ (tiny?'':'<path d="'+glyph[k]+'" stroke="'+c+'" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')+
+ '<rect x="9" y="'+(tiny?32:54)+'" width="82" height="'+(tiny?56:34)+'" rx="6" fill="'+c+'"/><text x="50" y="'+(tiny?75:79)+'" fill="white" text-anchor="middle" font-family="Noto Sans" font-weight="900" font-size="'+(tiny?(word.length===1?45:36):tag.length===4?22:25)+'">'+word+'</text>';
+}
+function sheet(name,fn,tiny){
+ const unit=tiny?96:384;
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+4*unit+'" height="'+(name==='24-apps'?2:4)*unit+'" viewBox="0 0 400 '+(name==='24-apps'?200:400)+'"><defs>'+
+ gradient('tab',['5585ce','163f84'])+gradient('face',['88c7ff','62a7f5','4382e0'])+gradient('paper',['ffffff','edf2fb','c6d3e6'])+gradient('fold',['d0dcee','97abc8'])+'</defs>';
+ for(let i=0;i<(name==='24-apps'?8:16);i++)svg+='<g transform="translate('+100*(i%4)+' '+100*Math.floor(i/4)+')">'+fn(i,tiny)+'</g>';
+ const Cairo=imports.cairo; const surface=new Cairo.ImageSurface(Cairo.Format.ARGB32,4*unit,(name==='24-apps'?2:4)*unit); Rsvg.Handle.new_from_data(new TextEncoder().encode(svg+'</svg>')).render_cairo(new Cairo.Context(surface));
+ surface.writeToPNG('artwork/sheets/'+name+(tiny?'-small':'')+'.png');
+}
+for(const tiny of [false,true]){
+ sheet('21-folders',folder,tiny);
+ sheet('22-formats',file,tiny);
+ sheet('23-sources',(i,t)=>file(i+16,t),tiny);
+}
+
+// Simplified marks with wide counters for the smallest app slots.
+const compactApps=[
+ ['343844','13151d','<path d="M22 28L47 50L22 72M52 72H78" stroke="white" fill="none" stroke-width="11" stroke-linecap="round"/>'],
+ ['107951','063726','<path d="M24 27L50 50L24 73M55 73H78" stroke="#bbffdc" fill="none" stroke-width="11" stroke-linecap="round"/>'],
+ ['9063cb','38225e','<rect x="15" y="22" width="70" height="65" rx="10" fill="white"/><path stroke="#b294e8" stroke-width="10" d="M32 12V31M68 12V31"/><path stroke="#8053be" stroke-width="13" d="M30 48H43M57 48H70M30 70H43M57 70H70"/>'],
+ ['8b457a','411b49','<path fill="none" stroke="white" stroke-width="8" d="M34 42V30A16 16 0 0 1 66 30V42"/><rect x="17" y="33" width="66" height="52" rx="8" fill="white"/><path d="M26 57L50 45L74 57L50 69Z" fill="#267ad1"/>'],
+ ['2767c5','102953','<rect x="21" y="13" width="58" height="73" rx="6" fill="white"/><path stroke="#28374b" stroke-width="10" d="M29 32H71M29 53H45M29 71H45"/><path fill="#e78518" d="M52 48H72V76H52Z"/>'],
+ ['4677c9','16284c','<rect x="18" y="17" width="57" height="67" rx="7" fill="white"/><path d="M28 33H58M28 48H42" stroke="#72849e" stroke-width="8"/><circle cx="60" cy="60" r="17" fill="#b9e5ff" stroke="#1561b5" stroke-width="8"/><path d="M72 72L85 85" stroke="#1561b5" stroke-width="10"/>'],
+ ['466092','122442','<path fill="none" stroke="#e3efff" stroke-width="8" d="M18 32L66 32V80H18ZM18 32L34 16H82V64L66 80M66 32L82 16M34 16V64L18 80M34 64H82"/>'],
+ ['558ed2','1d3259','<rect x="16" y="15" width="60" height="70" rx="8" fill="white"/><path d="M25 32H60M25 48H44" stroke="#7185a6" stroke-width="7"/><path d="M42 79L84 32" stroke="#de8312" stroke-width="15"/>']
+];
+function app(i){
+ const [a,b,mark]=compactApps[i];
+ return gradient('app'+i,[a,b])+'<rect width="100" height="100" fill="url(#app'+i+')"/>'+mark;
+}
+sheet('24-apps',app,true);

@@ -19,7 +19,7 @@ def fake_gio(cmd, **kwargs):
     return CompletedProcess(cmd,0)
 
 def call(*args):
-    with patch.object(sys,'argv',['folders.py',*args]), patch.object(f.subprocess,'run',fake_gio):
+    with patch.object(f.os,'geteuid',return_value=1000), patch.object(sys,'argv',['folders.py',*args]), patch.object(f.subprocess,'run',fake_gio):
         f.main()
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -101,3 +101,43 @@ with tempfile.TemporaryDirectory() as tmp:
     assert attrs[str(f.HOME/"Backups")][f.KEY]=="folder-backup"
     assert attrs[codex][f.KEY]=="user-change"
     print('Folder tests passed')
+    # Use an isolated root and fake GIO, including same-name folders in separate scopes.
+    f.SYSTEM = {f.HOME/'linux/etc':'folder-etc'}
+    for path,icon in f.system_paths().items():
+        path.mkdir(parents=True,exist_ok=True)
+        (f.ICONS/(icon+'.png')).touch()
+    for icon in f.PROJECT.values():
+        (f.ICONS/(icon+'.png')).touch()
+    mime = f.ICONS.parent/'mimetypes'
+    mime.mkdir()
+    for icon in [*f.SPECIAL_FILES.values(), *f.EXTENSIONS.values()]:
+        (mime/(icon+'.png')).touch()
+    project=f.HOME/'Projects/demo'
+    for name in ('.git/internal','internal/api','internal/handlers','vendor/models',
+                 'node_modules/service','.vscode','pkg','configs','dist/tests','.github'):
+        (project/name).mkdir(parents=True)
+    for name in ('go.mod','go.sum','.env','docker-compose.yml','configs/example.ini',
+                 'vendor/go.mod','main.go','.gitignore','server.key'):
+        (project/name).touch()
+    (project/'cmd').symlink_to(project/'pkg')
+    call('--system-only','--apply')
+    call('--project',str(project),'--apply')
+    assert attrs[str(project/'internal/api')][f.KEY]=='folder-api'
+    assert all(str(project/n) not in attrs for n in
+               ('go.mod','cmd','.git/internal','vendor/models','node_modules/service','dist/tests'))
+    call('--project',str(project),'--files','--apply')
+    assert attrs[str(project/'go.mod')][f.KEY]=='text-x-go-mod'
+    assert attrs[str(project/'docker-compose.yml')][f.KEY]=='text-x-compose'
+    assert str(project/'vendor/go.mod') not in attrs and str(project/'main.go') not in attrs
+    call('--project',str(project),'--files','--undo')
+    assert not attrs[str(project/'go.mod')] and not attrs[str(project/'internal/api')]
+    assert attrs[str(f.HOME/'.ssh')][f.KEY]=='folder-ssh'
+    call('--system-only','--undo')
+    assert not attrs[str(f.HOME/'.ssh')] and attrs[str(f.HOME/'Backups')][f.KEY]=='folder-backup'
+    print('System and project tests passed')
+
+from build import manifest
+available = {name for row in manifest() for name in (row[1], *row[6])}
+required = set(f.PROJECT.values()) | set(f.system_paths().values()) | set(f.SPECIAL_FILES.values()) | set(f.EXTENSIONS.values())
+assert not required-available, required-available
+print("All project and system mappings have artwork")

@@ -6,7 +6,7 @@ A GNOME icon theme with dimensional, matte-satin artwork, rich colors and consis
 
 ![Pure Color Satin — icon collection](docs/preview.webp)
 
-**256 app designs · 63 folders · 32 file types · 2 trash states · 10 native sizes · GNOME**
+**256 app designs · 99 folders · 16 devices · 56 file types · 2 trash states · 10 native sizes · GNOME**
 
 Includes ChatGPT, Claude, Gemini, Ollama, JetBrains IDEs, Linux terminals, creative tools and games. [Browse all identifiers](docs/catalog.md).
 
@@ -54,9 +54,9 @@ Download the package from [GitHub Releases](https://github.com/romanovevgeniy/pu
 
 | Distribution | Package / command |
 | --- | --- |
-| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_1.3.0_all.deb` |
-| Fedora / DNF-based | `sudo dnf install ./pure-color-satin-gnome-icons-1.3.0-1.noarch.rpm` |
-| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-1.3.0-1.noarch.rpm` |
+| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_1.4.0_all.deb` |
+| Fedora / DNF-based | `sudo dnf install ./pure-color-satin-gnome-icons-1.4.0-1.noarch.rpm` |
+| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-1.4.0-1.noarch.rpm` |
 | Arch, Manjaro, other Linux distributions | Extract the portable `.tar.gz` and run `python3 install.py` inside the folder. |
 
 Use the actual downloaded version in the filename. The packages are architecture-independent and need no ImageMagick at installation time. DEB/RPM install under `/usr/share/icons` without changing personal settings; activate the theme using GNOME Tweaks or:
@@ -182,3 +182,30 @@ python3 tools/folders.py --apps-only --undo    # reset only this group
 ```
 
 Names match exactly, ignoring case. Examples include `~/Documents/Claude`, `~/.claude`, `~/Postman` and `~/Postman/files`. The [name list](docs/catalog.md#application-folder-names) includes user-created names. Actual paths depend on application settings. The tool does not create application folders. Repeat assignment after new folders appear.
+
+## Devices, Linux directories and development
+
+![Storage and peripherals](docs/devices.webp)
+
+Device artwork follows the icon name requested by the desktop. Devices reported as generic disks share the generic design. Symbolic panel icons still use the inherited theme.
+
+![System and development folders](docs/development.webp)
+
+After a per-user install, run from the theme repository in a GNOME session with GIO and GVfs. The first two commands are previews. Substitute a real project directory.
+
+```bash
+python3 tools/folders.py --system-only
+python3 tools/folders.py --project ~/Projects/demo --files
+python3 tools/folders.py --system-only --apply
+python3 tools/folders.py --project ~/Projects/demo --files --apply
+```
+
+Replace `--apply` with `--undo` while keeping the same scope to reset it. Unscoped undo resets all recorded assignments. Existing custom icons and symlinks are skipped. Repeat assignment for new files.
+
+System scope covers `/etc`, `/home`, `/boot`, `/usr`, `/var`, `/tmp`, `/dev`, `/opt`, `/mnt`, `/root`, `~/.config`, `~/.ssh`, `~/.local` and `~/.cache`. Use your own account without sudo. Only user metadata is assigned. Restricted paths and mounts without metadata support may be skipped.
+
+Project scope walks only the selected directory, skipping the contents of hidden directories except `.github` and pruning dependencies and build trees including vendor, node_modules, bin, build and dist. Matching uses filenames alone.
+
+![Additional file types](docs/formats.webp)
+
+MIME lookup varies by distribution. The optional `--files` switch assigns filename-specific icons for Go modules, Dockerfiles, Compose, .env, .gitignore, INI, CONF, SERVICE, PEM, KEY and CRT. Review matches before applying, especially if the project also contains Keynote .key presentations. Default applications stay unchanged. Thumbnails can take precedence.

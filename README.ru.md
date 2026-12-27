@@ -6,7 +6,7 @@
 
 ![Коллекция Pure Color Satin](docs/preview.webp)
 
-**256 иконок приложений · 63 папки · 32 типа файлов · 2 состояния корзины · 10 размеров · GNOME**
+**256 иконок приложений · 99 папок · 16 устройств · 56 типов файлов · 2 состояния корзины · 10 размеров · GNOME**
 
 В коллекции есть ChatGPT, Claude, Gemini, Ollama, IDE JetBrains, терминалы, графические редакторы и игры. [Все идентификаторы иконок](docs/catalog.md).
 
@@ -50,9 +50,9 @@ python3 install.py --fix-launchers
 
 | Дистрибутив | Команда |
 | --- | --- |
-| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_1.3.0_all.deb` |
-| Fedora и производные | `sudo dnf install ./pure-color-satin-gnome-icons-1.3.0-1.noarch.rpm` |
-| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-1.3.0-1.noarch.rpm` |
+| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_1.4.0_all.deb` |
+| Fedora и производные | `sudo dnf install ./pure-color-satin-gnome-icons-1.4.0-1.noarch.rpm` |
+| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-1.4.0-1.noarch.rpm` |
 | Arch, Manjaro, остальные Linux | Распаковать универсальный архив `.tar.gz` и выполнить `python3 install.py` внутри папки. |
 
 Используй фактическую версию имени скачанного файла. DEB/RPM устанавливают тему в `/usr/share/icons` для всех пользователей и не меняют личные настройки. ImageMagick не нужен. В GNOME выбери Pure Color Satin Crisp через GNOME Tweaks или командой:
@@ -161,3 +161,30 @@ python3 tools/folders.py --apps-only --undo    # отменить назначе
 ```
 
 Скрипт сопоставляет точные имена без учёта регистра. Например, значок Claude получат `~/Documents/Claude` и `~/.claude`, а значок Postman получат `~/Postman` и `~/Postman/files`. [Все варианты названий](docs/catalog.md#application-folder-names) включают и пользовательские имена. Приложения могут использовать другие пути. Скрипт не создаёт папки приложений. Для новых папок запусти назначение ещё раз.
+
+## Устройства, Linux и разработка
+
+![Накопители, периферия и устройства](docs/devices.webp)
+
+GNOME выбирает значок по имени, которое запрашивает приложение. Если система сообщает об SSD как об обычном диске, появится общий значок. Символические значки верхней панели и боковой панели остаются системными.
+
+![Системные каталоги и папки проектов](docs/development.webp)
+
+После установки для своего пользователя открой терминал в каталоге темы. Для назначения нужны GIO и GVfs в сеансе GNOME. Первые две команды только показывают список. Укажи каталог своего проекта вместо примера.
+
+```bash
+python3 tools/folders.py --system-only
+python3 tools/folders.py --project ~/Projects/demo --files
+python3 tools/folders.py --system-only --apply
+python3 tools/folders.py --project ~/Projects/demo --files --apply
+```
+
+Для отмены замени `--apply` на `--undo`, сохранив остальные параметры. Команда `--undo` без указания области отменяет все сохранённые назначения. Скрипт оставляет сторонние значки и пропускает символические ссылки. Повтори назначение для новых файлов.
+
+Системный режим проверяет `/etc`, `/home`, `/boot`, `/usr`, `/var`, `/tmp`, `/dev`, `/opt`, `/mnt`, `/root`, а также `~/.config`, `~/.ssh`, `~/.local` и `~/.cache`. Назначения хранятся в пользовательских метаданных. Запускай без sudo. Недоступные папки и файловые системы без поддержки метаданных могут остаться без значков.
+
+Режим проекта обходит выбранный каталог. Он назначает значки самим папкам `.git`, `node_modules`, `vendor`, `build`, `dist` и `bin`, пропуская их содержимое. Скрытые каталоги пропускаются, кроме `.github`. Содержимое файлов не читается.
+
+![Дополнительные типы файлов](docs/formats.webp)
+
+Значки форматов подбираются по MIME-типу. Параметр `--files` дополнительно распознаёт `go.mod`, `go.sum`, `Dockerfile`, `Containerfile`, Compose, `.env`, `.gitignore`, INI, CONF, SERVICE, PEM, KEY и CRT по имени. Проверь список перед применением, особенно для `.key`, если в проекте есть презентации Keynote. Ассоциации приложений не меняются. Миниатюры могут скрывать значки.

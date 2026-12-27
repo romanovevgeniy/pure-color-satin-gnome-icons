@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+
+- Added a Devices context, 16 device designs, 36 folders and 24 file icons.
+- Added separate system and project previews, opt-in assignment and scoped undo.
+- Added compact variants and kept symbolic panel icons inherited.
+
 ## 1.3.0
 
 - Added 24 application folder designs, compact variants and a dedicated preview, assignment and undo scope.

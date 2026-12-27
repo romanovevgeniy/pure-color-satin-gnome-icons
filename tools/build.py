@@ -15,7 +15,7 @@ ART=ROOT/"artwork"
 THEME=ROOT/"theme/PureColor-Satin-Crisp"
 SIZES=(16,24,32,48,64,96,128,192,256,512)
 
-CONTEXTS={"apps":"Applications", "places":"Places", "mimetypes":"MimeTypes"}
+CONTEXTS={"apps":"Applications", "places":"Places", "mimetypes":"MimeTypes", "devices":"Devices"}
 
 APP_SMALL = ("org.gnome.Ptyxis","org.gnome.Console","org.gnome.Calendar",
              "org.gnome.Software","org.gnome.Calculator","org.gnome.Logs",
@@ -23,7 +23,7 @@ APP_SMALL = ("org.gnome.Ptyxis","org.gnome.Console","org.gnome.Calendar",
 APP_SHEET = "24-apps-small.png"
 
 def compact(sheet):
-    if sheet.endswith(".png") and sheet.startswith(("21-", "22-", "23-", "25-", "26-", "27-", "28-")):
+    if sheet.endswith(".png") and sheet.startswith(("21-", "22-", "23-", "25-", "26-", "27-", "28-", "29-", "30-", "31-", "32-")):
         return sheet.replace(".png", "-small.png")
     return None
 

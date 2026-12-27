@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Opt-in folder emblems for Nautilus. No daemon or recursive scan."""
+"""Opt-in folder emblems for Nautilus. Recursion only for an explicit project."""
 import argparse
 import json
 import os
 from pathlib import Path
 import subprocess
 import tempfile
+import sys
 
 HOME = Path.home()
 DATA = Path(os.environ.get("XDG_DATA_HOME", HOME/".local/share"))
@@ -71,6 +72,68 @@ VIDEOS = {
 }
 
 
+SYSTEM = {
+    Path("/"+name): "folder-"+name
+    for name in ("etc","boot","usr","var","tmp","dev","opt","mnt","root")
+}
+SYSTEM[Path("/home")] = "folder-system-home"
+PROJECT = {name: "folder-"+name for name in (
+    "cmd","internal","pkg","api","handlers","middleware","models","repository",
+    "service","migrations","database","docker","deploy","configs","tests","docs",
+    "assets","vendor","build","dist","bin","lib")}
+PROJECT.update({".git":"folder-git", ".github":"folder-github", ".vscode":"folder-vscode",
+                "node_modules":"folder-modules", "config":"folder-configs", "test":"folder-tests",
+                "services":"folder-service","repositories":"folder-repository"})
+PRUNE = {".git","node_modules","vendor","build","dist","bin","target","__pycache__"}
+SPECIAL_FILES = {
+    "go.mod":"text-x-go-mod", "go.sum":"text-x-go-sum", ".env":"text-x-dotenv",
+    ".gitignore":"text-x-gitignore","Dockerfile":"text-x-dockerfile",
+    "Containerfile":"text-x-containerfile",
+    **{name:"text-x-compose" for name in
+       ("docker-compose.yml","docker-compose.yaml","compose.yml","compose.yaml")},
+}
+EXTENSIONS = {".conf":"text-x-config", ".ini":"text-x-ini", ".service":"text-x-systemd-unit",
+              ".pem":"application-x-pem-file", ".key":"application-x-pem-key",
+              ".crt":"application-pkix-cert"}
+
+
+def system_paths():
+    targets = dict(SYSTEM)
+    for name in ("config","ssh","local","cache"):
+        targets[HOME/("."+name)] = "folder-"+name
+    return targets
+
+
+def project_files(root, include_files):
+    """Only match filenames. Never read project contents or follow symlinks."""
+    for current, dirs, files in os.walk(root, followlinks=False):
+        base = Path(current)
+        descend = []
+        for name in sorted(dirs):
+            path = base/name
+            if path.is_symlink() or path.is_mount():
+                continue
+            if name in PROJECT:
+                yield path, PROJECT[name]
+            if name not in PRUNE and (not name.startswith(".") or name==".github"):
+                descend.append(name)
+        dirs[:] = descend
+        if include_files:
+            for name in sorted(files):
+                path = base/name
+                icon = SPECIAL_FILES.get(name) or EXTENSIONS.get(path.suffix.lower())
+                if icon and not path.is_symlink() and path.is_file():
+                    yield path, icon
+
+
+def in_scope(path, icon, scope):
+    if scope == "system":
+        return system_paths().get(path) == icon
+    if not scope:
+        return True
+    return roots(scope).get(path.parent, {}).get(path.name.casefold()) == icon
+
+
 def roots(scope):
     folders = {}
     if scope in (None, "apps"):
@@ -131,35 +194,66 @@ def main():
     for name in ("pictures", "videos", "media", "apps"):
         scope.add_argument("--"+name+"-only", dest="scope", action="store_const", const=name,
                            help="Restrict to "+("Pictures and Videos" if name=="media" else name.title()))
+    scope.add_argument("--system-only", action="store_const", dest="scope", const="system",
+                       help="Only the listed Linux and home configuration directories")
+    scope.add_argument("--project", type=Path, help="A single project directory")
+    parser.add_argument("--files", action="store_true", help="Also assign special project filenames")
     args = parser.parse_args()
+    if args.files and not args.project:
+        parser.error("--files requires --project")
+    if args.project:
+        if args.project.is_symlink() or not args.project.is_dir():
+            parser.error("Choose an existing, non-symlink project directory")
+        args.project = args.project.resolve()
+        if args.project == HOME or args.project == Path("/") or args.project in SYSTEM:
+            parser.error("Choose a specific project directory")
+    if args.apply and os.geteuid()==0:
+        parser.error("Apply icons in your own desktop session without sudo")
     records = json.loads(STATE.read_text()) if STATE.exists() else {}
-    if args.undo:
+    if args.project:
+        targets = list(project_files(args.project, args.files))
+    elif args.undo:
         targets = [(Path(p), icon) for p, icon in records.items()
-                   if not args.scope or roots(args.scope).get(Path(p).parent, {}).get(Path(p).name.casefold()) == icon]
+                   if in_scope(Path(p), icon, args.scope)]
+    elif args.scope == "system":
+        targets = list(system_paths().items())
     else:
         targets = list(candidates(args.scope))
+    errors = 0
     for path, icon in targets:
-        if not path.is_dir() or path.is_symlink() or path.resolve()!=path:
+        if args.undo and records.get(str(path)) != icon:
             continue
-        attrs = metadata(path)
-        if args.undo:
-            if attrs.get(KEY)==icon and not attrs.get(URI):
-                subprocess.run(["gio", "set", "-t", "unset", str(path), KEY], check=True)
-                print("Reset:", path)
-            records.pop(str(path))
+        try:
+            if path.is_symlink() or path.resolve()!=path:
+                continue
+            folder = icon.startswith("folder-")
+            if not (path.is_dir() if folder else path.is_file()):
+                continue
+            attrs = metadata(path)
+            if args.undo:
+                if attrs.get(KEY)==icon and not attrs.get(URI):
+                    subprocess.run(["gio","set","-t","unset",str(path),KEY], check=True)
+                    print("Reset:", path)
+                records.pop(str(path))
+                save(records)
+                continue
+            if attrs:
+                print("Keep:", path)
+                continue
+            print(path, "→", icon)
+            if not args.apply:
+                continue
+            directory = ICONS if folder else ICONS.parent/"mimetypes"
+            if not (directory/(icon+".png")).is_file():
+                raise SystemExit("Install the updated Satin theme for this user first.")
+            subprocess.run(["gio","set","-t","string",str(path),KEY,icon], check=True)
+            records[str(path)] = icon
             save(records)
-            continue
-        if attrs:
-            print("Keep:", path)
-            continue
-        print(path, "→", icon)
-        if not args.apply:
-            continue
-        if not (ICONS/(icon+".png")).is_file():
-            raise SystemExit("Install the updated Satin theme for this user first.")
-        subprocess.run(["gio", "set", "-t", "string", str(path), KEY, icon], check=True)
-        records[str(path)] = icon
-        save(records)
+        except (PermissionError, subprocess.CalledProcessError) as exc:
+            print("Skipped:", path, exc, file=sys.stderr)
+            errors += 1
+    if errors:
+        raise SystemExit(f"{errors} paths could not be updated or inspected")
 
 
 if __name__ == "__main__":

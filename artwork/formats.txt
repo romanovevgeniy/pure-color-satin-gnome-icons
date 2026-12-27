@@ -30,3 +30,27 @@ TXT text-plain
 SH application-x-shellscript text-x-shellscript
 TS text-typescript application-typescript
 CSS text-css
+MOD text-x-go-mod
+SUM text-x-go-sum
+DCK text-x-dockerfile text-x-containerfile
+YML text-x-compose
+ENV text-x-dotenv
+GIT text-x-gitignore
+HTML text-html
+XML application-xml text-xml
+INI text-x-ini
+CONF text-x-config
+LOG text-x-log
+UNIT text-x-systemd-unit
+PEM application-x-pem-file
+KEY application-x-pem-key
+CRT application-pkix-cert application-x-x509-ca-cert
+ISO application-vnd.efi.iso application-x-cd-image application-x-iso9660-image
+IMG application-vnd.efi.img application-x-raw-disk-image
+QCOW application-x-qemu-disk
+FLAT application-vnd.flatpak
+REF application-vnd.flatpak.ref
+PSD image-vnd.adobe.photoshop image-x-psd
+AI application-illustrator
+BLD application-x-blender
+XCF image-x-xcf

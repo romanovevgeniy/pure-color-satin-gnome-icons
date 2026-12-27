@@ -24,6 +24,37 @@ GROUPS = {
 NAMES = {name: "folder-"+kind for kind, names in GROUPS.items() for name in names.split()}
 
 
+APP_GROUPS = {
+    "claude": ['Claude', 'Claude Code', 'Claude Projects'],
+    "postman": ['Postman', 'Postman Collections'],
+    "chatgpt": ['ChatGPT', 'ChatGPT Desktop'],
+    "gemini": ['Gemini', 'Gemini CLI'],
+    "cursor": ['Cursor', 'Cursor Projects'],
+    "vscode": ['VSCode', 'VS Code', 'Visual Studio Code'],
+    "github": ['GitHub', 'GitHub Desktop'],
+    "docker": ['Docker', 'Docker Desktop'],
+    "jetbrains": ['JetBrains', 'JetBrainsProjects'],
+    "android-studio": ['AndroidStudioProjects', 'Android Studio Projects', 'Android Studio'],
+    "pycharm": ['PyCharmProjects', 'PyCharm Projects', 'PyCharm'],
+    "idea": ['IdeaProjects', 'IntelliJ IDEA', 'IntelliJ Projects'],
+    "obsidian": ['Obsidian', 'Obsidian Vault', 'Obsidian Vaults'],
+    "notion": ['Notion'],
+    "zotero": ['Zotero'],
+    "calibre": ['Calibre Library', 'Calibre', 'Библиотека calibre'],
+    "telegram": ['Telegram', 'Telegram Desktop'],
+    "discord": ['Discord'],
+    "zoom": ['Zoom'],
+    "steam": ['Steam', 'SteamLibrary', 'Steam Library'],
+    "dropbox": ['Dropbox'],
+    "nextcloud": ['Nextcloud'],
+    "onedrive": ['OneDrive'],
+    "google-drive": ['Google Drive', 'GoogleDrive'],
+}
+APP_NAMES = {label.casefold(): "folder-"+key
+             for key, labels in APP_GROUPS.items() for label in labels}
+HOME_NAMES = {**APP_NAMES, ".claude": "folder-claude"}
+
+
 PICTURES = {
     "camera": "folder-camera",
     "screenshots": "folder-screenshots",
@@ -42,9 +73,15 @@ VIDEOS = {
 
 def roots(scope):
     folders = {}
-    if scope is None:
-        for name in ("", "Documents", "Документы", "Projects", "Проекты"):
-            folders[HOME/name] = NAMES
+    if scope in (None, "apps"):
+        base = NAMES if scope is None else {}
+        folders[HOME] = {**base, **HOME_NAMES}
+        for name in ("Documents", "Документы", "Projects", "Проекты"):
+            folders[HOME/name] = {**base, **APP_NAMES}
+        for name in ("Downloads", "Загрузки"):
+            folders[HOME/name] = APP_NAMES
+        # Only Postman's own working directory receives the files emblem.
+        folders[HOME/"Postman"] = {"files": "folder-postman"}
     if scope in (None, "media", "pictures"):
         for name in ("Pictures", "Изображения"):
             folders[HOME/name] = PICTURES
@@ -61,7 +98,7 @@ def candidates(scope=None):
         for path in sorted(root.iterdir()):
             name = path.name.casefold()
             icon = names.get(name)
-            if names is NAMES and name.startswith("print-") and len(name)==16 and name[6:].replace("-", "").isdigit():
+            if "print" in names and name.startswith("print-") and len(name)==16 and name[6:].replace("-", "").isdigit():
                 icon = "folder-print"
             if icon and not path.is_symlink() and path.is_dir():
                 yield path, icon
@@ -91,14 +128,14 @@ def main():
     group.add_argument("--apply", action="store_true")
     group.add_argument("--undo", action="store_true")
     scope = parser.add_mutually_exclusive_group()
-    for name in ("pictures", "videos", "media"):
+    for name in ("pictures", "videos", "media", "apps"):
         scope.add_argument("--"+name+"-only", dest="scope", action="store_const", const=name,
                            help="Restrict to "+("Pictures and Videos" if name=="media" else name.title()))
     args = parser.parse_args()
     records = json.loads(STATE.read_text()) if STATE.exists() else {}
     if args.undo:
         targets = [(Path(p), icon) for p, icon in records.items()
-                   if not args.scope or Path(p).parent in roots(args.scope)]
+                   if not args.scope or roots(args.scope).get(Path(p).parent, {}).get(Path(p).name.casefold()) == icon]
     else:
         targets = list(candidates(args.scope))
     for path, icon in targets:

@@ -75,4 +75,29 @@ with tempfile.TemporaryDirectory() as tmp:
     assert not attrs[str(f.HOME/'Videos'/'camera')]
     call('--undo','--media-only')
     assert attrs[str(f.HOME/'Backups')][f.KEY]=='folder-backup'
+    for icon in set(f.APP_NAMES.values()):
+        (f.ICONS/(icon+'.png')).touch()
+    cases = {
+        "Documents/Claude":"claude", ".claude":"claude", "Postman":"postman",
+        "Postman/files":"postman", "Downloads/Telegram Desktop":"telegram",
+        "Projects/PyCharmProjects":"pycharm", "Documents/OBSIDIAN VAULT":"obsidian",
+        "Документы/Библиотека calibre":"calibre", "Documents/Zoom":"zoom",
+    }
+    for path in [*cases, "Projects/files", "Other/Claude", "Documents/.claude",
+                 "Claude archive", "Downloads/Print-2026-12-27", "Documents/Dropbox"]:
+        (f.HOME/path).mkdir(parents=True)
+    (f.HOME/"VSCode").symlink_to(f.HOME/"Postman")
+    dropbox=str(f.HOME/"Documents/Dropbox")
+    attrs[dropbox]={f.URI:"file:///special.png"}
+    before=dict(attrs)
+    call("--apply","--apps-only")
+    call("--apply","--apps-only")
+    assert set(attrs)-set(before)=={str(f.HOME/path) for path in cases}
+    for path, kind in cases.items():
+        assert attrs[str(f.HOME/path)][f.KEY]=="folder-"+kind
+    call("--undo","--apps-only")
+    assert all(not attrs[str(f.HOME/path)] for path in cases)
+    assert attrs[dropbox][f.URI]=="file:///special.png"
+    assert attrs[str(f.HOME/"Backups")][f.KEY]=="folder-backup"
+    assert attrs[codex][f.KEY]=="user-change"
     print('Folder tests passed')

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- Added 24 application folder designs, compact variants and a dedicated preview, assignment and undo scope.
+
 ## 1.2.0
 
 - Added seven designs for eight Pictures and Videos subfolders and a scoped assignment and reset option.

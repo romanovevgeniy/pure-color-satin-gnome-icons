@@ -6,7 +6,7 @@
 
 ![Коллекция Pure Color Satin](docs/preview.webp)
 
-**256 иконок приложений · 16 папок · 32 типа файлов · 2 состояния корзины · 10 размеров · GNOME**
+**256 иконок приложений · 32 папки · 32 типа файлов · 2 состояния корзины · 10 размеров · GNOME**
 
 В коллекции есть ChatGPT, Claude, Gemini, Ollama, IDE JetBrains, терминалы, графические редакторы и игры. [Все идентификаторы иконок](docs/catalog.md).
 
@@ -47,9 +47,9 @@ python3 install.py --fix-launchers
 
 | Дистрибутив | Команда |
 | --- | --- |
-| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_1.0.0_all.deb` |
-| Fedora и производные | `sudo dnf install ./pure-color-satin-gnome-icons-1.0.0-1.noarch.rpm` |
-| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-1.0.0-1.noarch.rpm` |
+| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_1.1.0_all.deb` |
+| Fedora и производные | `sudo dnf install ./pure-color-satin-gnome-icons-1.1.0-1.noarch.rpm` |
+| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-1.1.0-1.noarch.rpm` |
 | Arch, Manjaro, остальные Linux | Распаковать универсальный архив `.tar.gz` и выполнить `python3 install.py` внутри папки. |
 
 Используй фактическую версию имени скачанного файла. DEB/RPM устанавливают тему в `/usr/share/icons` для всех пользователей и не меняют личные настройки. ImageMagick не нужен. В GNOME выбери Pure Color Satin Crisp через GNOME Tweaks или командой:
@@ -128,3 +128,15 @@ python3 install.py --uninstall
 [Руководство для разработчиков](CONTRIBUTING.md) · [История изменений](CHANGELOG.md).
 
 Код установки и сборки распространяется по [MIT](LICENSE). Художественные материалы и права на сторонние товарные знаки оговорены отдельно в [ARTWORK.md](ARTWORK.md).
+
+## Значки для именованных папок
+
+После установки темы для текущего пользователя запусти в сеансе GNOME с GIO и GVfs.
+
+```bash
+python3 tools/folders.py          # посмотреть список
+python3 tools/folders.py --apply  # назначить значки
+python3 tools/folders.py --undo   # отменить назначения
+```
+
+Скрипт проверяет только непосредственные подпапки домашнего каталога, Documents и Projects (также Документы и Проекты). Он пропускает символические ссылки и папки с собственными значками. Полный список имён есть в [скрипте](tools/folders.py). Для новых папок повтори команду с `--apply`. Фоновая служба не нужна. Перед удалением темы выполни `--undo`.

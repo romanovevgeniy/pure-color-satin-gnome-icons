@@ -6,7 +6,7 @@ A GNOME icon theme with dimensional, matte-satin artwork, rich colors and consis
 
 ![Pure Color Satin — icon collection](docs/preview.webp)
 
-**256 app designs · 16 folders · 32 file types · 2 trash states · 10 native sizes · GNOME**
+**256 app designs · 32 folders · 32 file types · 2 trash states · 10 native sizes · GNOME**
 
 Includes ChatGPT, Claude, Gemini, Ollama, JetBrains IDEs, Linux terminals, creative tools and games. [Browse all identifiers](docs/catalog.md).
 
@@ -51,9 +51,9 @@ Download the package from [GitHub Releases](https://github.com/romanovevgeniy/pu
 
 | Distribution | Package / command |
 | --- | --- |
-| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_1.0.0_all.deb` |
-| Fedora / DNF-based | `sudo dnf install ./pure-color-satin-gnome-icons-1.0.0-1.noarch.rpm` |
-| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-1.0.0-1.noarch.rpm` |
+| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_1.1.0_all.deb` |
+| Fedora / DNF-based | `sudo dnf install ./pure-color-satin-gnome-icons-1.1.0-1.noarch.rpm` |
+| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-1.1.0-1.noarch.rpm` |
 | Arch, Manjaro, other Linux distributions | Extract the portable `.tar.gz` and run `python3 install.py` inside the folder. |
 
 Use the actual downloaded version in the filename. The packages are architecture-independent and need no ImageMagick at installation time. DEB/RPM install under `/usr/share/icons` without changing personal settings; activate the theme using GNOME Tweaks or:
@@ -149,3 +149,15 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the artwork pipeline and style guide,
 ## License and artwork
 
 Installer, build tools and supporting code are available under the [MIT License](LICENSE). Artwork is AI-assisted, independently stylized and inspired by third-party application icons. Third-party names and trademarks remain the property of their respective owners. This project is unofficial and is not endorsed by those owners. MIT does not grant rights to third-party trademarks or apply to the artwork; see [ARTWORK.md](ARTWORK.md).
+
+## Named folders in Nautilus
+
+After a per-user install, run these commands in a GNOME session with GIO and GVfs.
+
+```bash
+python3 tools/folders.py          # preview
+python3 tools/folders.py --apply  # assign matching icons
+python3 tools/folders.py --undo   # remove assignments
+```
+
+Only immediate children of home, Documents and Projects (including Документы and Проекты) are considered. Existing custom icons and symlinks are skipped. See the [name list](tools/folders.py). Run the assignment again for newly created folders. No background service is installed. Run the undo command before removing the theme.

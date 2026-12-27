@@ -1,6 +1,6 @@
 # Full icon catalog
 
-256 applications, 32 folders, two trash states and 32 file types. Launcher names and MIME detection vary by distribution.
+256 applications, 39 folders, two trash states and 32 file types. Launcher names and MIME detection vary by distribution.
 
 ## Applications
 
@@ -301,6 +301,13 @@
 | `folder-design` | — |
 | `folder-scripts` | — |
 | `folder-calendar` | — |
+| `folder-camera` | — |
+| `folder-screenshots` | — |
+| `folder-stage` | — |
+| `folder-wallpapers` | — |
+| `folder-anydesk` | — |
+| `folder-video-camera` | — |
+| `folder-recordings` | — |
 
 ## File types
 

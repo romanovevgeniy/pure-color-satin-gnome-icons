@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0
+
+- Added seven designs for eight Pictures and Videos subfolders and a scoped assignment and reset option.
+
 ## 1.1.0
 
 - Added 16 folder designs and an optional Nautilus assignment tool with preview and undo.

@@ -23,7 +23,7 @@ APP_SMALL = ("org.gnome.Ptyxis","org.gnome.Console","org.gnome.Calendar",
 APP_SHEET = "24-apps-small.png"
 
 def compact(sheet):
-    if sheet.endswith(".png") and sheet.startswith(("21-", "22-", "23-", "25-")):
+    if sheet.endswith(".png") and sheet.startswith(("21-", "22-", "23-", "25-", "26-", "27-")):
         return sheet.replace(".png", "-small.png")
     return None
 

@@ -24,15 +24,44 @@ GROUPS = {
 NAMES = {name: "folder-"+kind for kind, names in GROUPS.items() for name in names.split()}
 
 
-def candidates():
-    roots = [HOME, HOME/"Documents", HOME/"Документы", HOME/"Projects", HOME/"Проекты"]
-    for root in roots:
+PICTURES = {
+    "camera": "folder-camera",
+    "screenshots": "folder-screenshots",
+    "снимки экрана": "folder-screenshots",
+    "stage": "folder-stage",
+    "wallpapers": "folder-wallpapers",
+}
+
+
+VIDEOS = {
+    "anydesk": "folder-anydesk",
+    "camera": "folder-video-camera",
+    "recordings": "folder-recordings",
+}
+
+
+def roots(scope):
+    folders = {}
+    if scope is None:
+        for name in ("", "Documents", "Документы", "Projects", "Проекты"):
+            folders[HOME/name] = NAMES
+    if scope in (None, "media", "pictures"):
+        for name in ("Pictures", "Изображения"):
+            folders[HOME/name] = PICTURES
+    if scope in (None, "media", "videos"):
+        for name in ("Videos", "Видео"):
+            folders[HOME/name] = VIDEOS
+    return folders
+
+
+def candidates(scope=None):
+    for root, names in roots(scope).items():
         if root.is_symlink() or not root.is_dir():
             continue
         for path in sorted(root.iterdir()):
             name = path.name.casefold()
-            icon = NAMES.get(name)
-            if name.startswith("print-") and len(name)==16 and name[6:].replace("-", "").isdigit():
+            icon = names.get(name)
+            if names is NAMES and name.startswith("print-") and len(name)==16 and name[6:].replace("-", "").isdigit():
                 icon = "folder-print"
             if icon and not path.is_symlink() and path.is_dir():
                 yield path, icon
@@ -61,12 +90,17 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--apply", action="store_true")
     group.add_argument("--undo", action="store_true")
+    scope = parser.add_mutually_exclusive_group()
+    for name in ("pictures", "videos", "media"):
+        scope.add_argument("--"+name+"-only", dest="scope", action="store_const", const=name,
+                           help="Restrict to "+("Pictures and Videos" if name=="media" else name.title()))
     args = parser.parse_args()
     records = json.loads(STATE.read_text()) if STATE.exists() else {}
     if args.undo:
-        targets = [(Path(p), icon) for p, icon in records.items()]
+        targets = [(Path(p), icon) for p, icon in records.items()
+                   if not args.scope or Path(p).parent in roots(args.scope)]
     else:
-        targets = list(candidates())
+        targets = list(candidates(args.scope))
     for path, icon in targets:
         if not path.is_dir() or path.is_symlink() or path.resolve()!=path:
             continue

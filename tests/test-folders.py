@@ -46,4 +46,33 @@ with tempfile.TemporaryDirectory() as tmp:
     call('--undo')
     assert attrs[existing][f.KEY]=='original' and attrs[custom][f.URI]=='file:///original.png'
     assert attrs[codex][f.KEY]=='user-change' and not attrs[str(f.HOME/'Backups')]
+    for n, icon in f.PICTURES.items():
+        (f.HOME/'Pictures'/n).mkdir(parents=True)
+        (f.ICONS/(icon+'.png')).touch()
+    (f.HOME/'Stage').mkdir()
+    (f.HOME/'Pictures'/'Other').mkdir()
+    call('--apply')
+    for n, icon in f.PICTURES.items():
+        assert attrs[str(f.HOME/'Pictures'/n)][f.KEY]==icon
+    assert str(f.HOME/'Stage') not in attrs
+    assert str(f.HOME/'Pictures'/'Other') not in attrs
+    call('--undo','--pictures-only')
+    assert attrs[str(f.HOME/'Backups')][f.KEY]=='folder-backup'
+    assert all(not attrs[str(f.HOME/'Pictures'/n)] for n in f.PICTURES)
+    call('--apply','--pictures-only')
+    assert attrs[str(f.HOME/'Pictures'/'снимки экрана')][f.KEY]=='folder-screenshots'
+    for n, icon in f.VIDEOS.items():
+        (f.HOME/'Videos'/n).mkdir(parents=True)
+        (f.ICONS/(icon+'.png')).touch()
+    (f.HOME/'Videos'/'Screenshots').mkdir()
+    call('--apply','--media-only')
+    assert len(list(f.candidates('media')))==8
+    assert attrs[str(f.HOME/'Pictures'/'camera')][f.KEY]=='folder-camera'
+    for n, icon in f.VIDEOS.items():
+        assert attrs[str(f.HOME/'Videos'/n)][f.KEY]==icon
+    call('--undo','--videos-only')
+    assert attrs[str(f.HOME/'Pictures'/'camera')][f.KEY]=='folder-camera'
+    assert not attrs[str(f.HOME/'Videos'/'camera')]
+    call('--undo','--media-only')
+    assert attrs[str(f.HOME/'Backups')][f.KEY]=='folder-backup'
     print('Folder tests passed')

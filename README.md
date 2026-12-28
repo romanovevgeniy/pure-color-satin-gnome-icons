@@ -56,9 +56,9 @@ Download the package from [GitHub Releases](https://github.com/romanovevgeniy/pu
 
 | Distribution | Package / command |
 | --- | --- |
-| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_1.4.1_all.deb` |
-| Fedora / DNF-based | `sudo dnf install ./pure-color-satin-gnome-icons-1.4.1-1.noarch.rpm` |
-| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-1.4.1-1.noarch.rpm` |
+| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_1.4.2_all.deb` |
+| Fedora / DNF-based | `sudo dnf install ./pure-color-satin-gnome-icons-1.4.2-1.noarch.rpm` |
+| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-1.4.2-1.noarch.rpm` |
 | Arch, Manjaro, other Linux distributions | Extract the portable `.tar.gz` and run `python3 install.py` inside the folder. |
 
 Use the actual downloaded version in the filename. The packages are architecture-independent and need no ImageMagick at installation time. DEB/RPM install under `/usr/share/icons` without changing personal settings; activate the theme using GNOME Tweaks or:

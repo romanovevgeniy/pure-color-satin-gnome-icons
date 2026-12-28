@@ -256,7 +256,7 @@
 19-studio.webp|itch|632,945,304,304|io.itch.itch
 19-studio.webp|gog-galaxy|945,945,304,304|
 20-refresh.webp|org.gnome.Console|5,319,304,304|kgx,gnome-console
-33-price-monitoring.webp|io.github.romanovevgeniy.MonitoringPrices|0,0,512,512|monitoring-prices
+33-price-monitoring.webp|io.github.romanovevgeniy.MonitoringPrices|0,0,512,512|monitoring-prices,gnome-monitoring
 21-folders.png|folder|0,0,384,384|inode-directory,folder-open,folder-drag-accept|places
 21-folders.png|user-home|384,0,384,384|folder-home|places
 21-folders.png|folder-download|768,0,384,384|folder-downloads|places

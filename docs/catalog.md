@@ -262,7 +262,7 @@
 | `itch` | `io.itch.itch` |
 | `gog-galaxy` | — |
 | `org.gnome.Console` | `kgx`, `gnome-console` |
-| `io.github.romanovevgeniy.MonitoringPrices` | `monitoring-prices` |
+| `io.github.romanovevgeniy.MonitoringPrices` | `monitoring-prices`, `gnome-monitoring` |
 
 ## Folders and trash
 

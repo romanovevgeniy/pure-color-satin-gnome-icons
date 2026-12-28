@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.2
+
+- Resolve the Price Monitoring window, start page and About dialog via the gnome-monitoring alias.
+
 ## 1.4.1
 
 - Added a Satin interpretation of the Linux Price Monitoring icon (Мониторинг цен) for both launcher identifiers.

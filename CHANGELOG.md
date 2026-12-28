@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+
+- Added a Satin interpretation of the Linux Price Monitoring icon (Мониторинг цен) for both launcher identifiers.
+
 ## 1.4.0
 
 - Added a Devices context, 16 device designs, 36 folders and 24 file icons.

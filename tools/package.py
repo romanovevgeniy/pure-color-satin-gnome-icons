@@ -18,7 +18,7 @@ if not re.fullmatch(r"\d+\.\d+\.\d+", VERSION):
 THEME_NAME = THEME.name
 
 def ensure_theme():
-    if not (THEME/"48x48/devices/drive-harddisk.png").is_file(): build(THEME)
+    if not (THEME/"48x48/apps/io.github.romanovevgeniy.MonitoringPrices.png").is_file(): build(THEME)
     verify(THEME)
 
 def portable(dest):

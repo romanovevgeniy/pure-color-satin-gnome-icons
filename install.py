@@ -99,7 +99,7 @@ def fix_launchers():
 def install(activate,fix):
     sys.path.insert(0,str(ROOT/"tools"))
     from check import verify
-    if not (SOURCE/"index.theme").is_file() or not (SOURCE/"48x48/devices/drive-harddisk.png").is_file():
+    if not (SOURCE/"index.theme").is_file() or not (SOURCE/"48x48/apps/io.github.romanovevgeniy.MonitoringPrices.png").is_file():
         from build import build
         build(SOURCE)
     verify(SOURCE)

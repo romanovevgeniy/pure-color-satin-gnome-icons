@@ -6,7 +6,9 @@
 
 ![Коллекция Pure Color Satin](docs/preview.webp)
 
-**256 иконок приложений · 99 папок · 16 устройств · 56 типов файлов · 2 состояния корзины · 10 размеров · GNOME**
+**257 иконок приложений · 99 папок · 16 устройств · 56 типов файлов · 2 состояния корзины · 10 размеров · GNOME**
+
+[Мониторинг цен](docs/catalog.md) · [Посмотреть значок](docs/price-monitoring.png)
 
 В коллекции есть ChatGPT, Claude, Gemini, Ollama, IDE JetBrains, терминалы, графические редакторы и игры. [Все идентификаторы иконок](docs/catalog.md).
 
@@ -50,9 +52,9 @@ python3 install.py --fix-launchers
 
 | Дистрибутив | Команда |
 | --- | --- |
-| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_1.4.0_all.deb` |
-| Fedora и производные | `sudo dnf install ./pure-color-satin-gnome-icons-1.4.0-1.noarch.rpm` |
-| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-1.4.0-1.noarch.rpm` |
+| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install ./pure-color-satin-gnome-icons_1.4.1_all.deb` |
+| Fedora и производные | `sudo dnf install ./pure-color-satin-gnome-icons-1.4.1-1.noarch.rpm` |
+| openSUSE | `sudo zypper install ./pure-color-satin-gnome-icons-1.4.1-1.noarch.rpm` |
 | Arch, Manjaro, остальные Linux | Распаковать универсальный архив `.tar.gz` и выполнить `python3 install.py` внутри папки. |
 
 Используй фактическую версию имени скачанного файла. DEB/RPM устанавливают тему в `/usr/share/icons` для всех пользователей и не меняют личные настройки. ImageMagick не нужен. В GNOME выбери Pure Color Satin Crisp через GNOME Tweaks или командой:

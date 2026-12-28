@@ -1,6 +1,6 @@
 # Full icon catalog
 
-256 applications, 99 folders, 16 devices, two trash states and 56 file types. Launcher names and MIME detection vary by distribution.
+257 applications, 99 folders, 16 devices, two trash states and 56 file types. Launcher names and MIME detection vary by distribution.
 
 ## Applications
 
@@ -262,6 +262,7 @@
 | `itch` | `io.itch.itch` |
 | `gog-galaxy` | — |
 | `org.gnome.Console` | `kgx`, `gnome-console` |
+| `io.github.romanovevgeniy.MonitoringPrices` | `monitoring-prices` |
 
 ## Folders and trash
 
